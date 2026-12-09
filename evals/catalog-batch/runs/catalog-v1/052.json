@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 3, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 3,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 3, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 3,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    month = value.get('month')\n    is_holiday = value.get('is_holiday', False)\n    \n    if _is_valid_month(month) and _is_summer(month) and is_holiday:\n        return {'status': 'summer_holiday'}\n    elif _is_valid_month(month) and _is_winter(month):\n        return {'status': 'winter'}\n    else:\n        return {'status': 'normal'}\n\ndef _is_valid_month(month):\n    return month is not None and isinstance(month, int)\n\ndef _is_summer(month):\n    return 6 <= month <= 8\n\ndef _is_winter(month):\n    return month < 3 or month > 10\n",
+      "report": "```python\ndef run(value):\n    month = value.get('month')\n    is_holiday = value.get('is_holiday', False)\n    \n    if _is_valid_month(month) and _is_summer(month) and is_holiday:\n        return {'status': 'summer_holiday'}\n    elif _is_valid_month(month) and _is_winter(month):\n        return {'status': 'winter'}\n    else:\n        return {'status': 'normal'}\n\ndef _is_valid_month(month):\n    return month is not None and isinstance(month, int)\n\ndef _is_summer(month):\n    return 6 <= month <= 8\n\ndef _is_winter(month):\n    return month < 3 or month > 10\n```\n\n### 根拠\n項目52「条件記述の分解」を適用しました。\n元の `if` 文には、月が有効な整数であるか、夏季（6-8月）か、冬季（1-2月または11-12月）かといった複数の論理が混在しており、何を確認しているのか直感的に理解しにくい状態でした。\n\nこれらを `_is_valid_month`, `_is_summer`, `_is_winter` という意味のある名前の関数へ抽出し分解することで、`run` 関数の条件式が「夏季かつ休日か」「冬季か」というビジネスロジックの意図を明確にしました。これにより、可読性が向上し、各条件の再テストや再利用が容易になります。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 5.75,
+    "prompt_eval_count": 3046,
+    "eval_count": 329,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 52,
+  "name": "条件記述の分解",
+  "fixture_sha256": "bfc7402d36fb94db114b1efadc53df0c70fff5c68ae552e45d31050352c4780a",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

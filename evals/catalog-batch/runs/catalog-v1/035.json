@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 7, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 7,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 7, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 7,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def _get_score(data):\n    \"\"\"問い合わせ：現在のスコアを取得する（更新しない）\"\"\"\n    if 'score' in data:\n        return data['score']\n    else:\n        return 0\n\ndef _update_score(data, increment):\n    \"\"\"更新：スコアを更新する（値を返さない）\"\"\"\n    if 'score' in data:\n        data['score'] += increment\n\ndef run(value):\n    # 元の挙動:\n    # scoreがある場合: 10加算し、その後の値を返す\n    # scoreがない場合: 0を返す（データは変更されない）\n    \n    current = _get_score(value)\n    if current == 0 and 'score' not in value:\n        return 0\n    \n    _update_score(value, 10)\n    return _get_score(value)\n",
+      "report": "```python\ndef _get_score(data):\n    \"\"\"問い合わせ：現在のスコアを取得する（更新しない）\"\"\"\n    if 'score' in data:\n        return data['score']\n    else:\n        return 0\n\ndef _update_score(data, increment):\n    \"\"\"更新：スコアを更新する（値を返さない）\"\"\"\n    if 'score' in data:\n        data['score'] += increment\n\ndef run(value):\n    # 元の挙動:\n    # scoreがある場合: 10加算し、その後の値を返す\n    # scoreがない場合: 0を返す（データは変更されない）\n    \n    current = _get_score(value)\n    if current == 0 and 'score' not in value:\n        return 0\n    \n    _update_score(value, 10)\n    return _get_score(value)\n```\n\n### 根拠\n項目35「問い合わせと更新の分離」を適用しました。\n元のコードは `data['score'] += 10`（更新）と `return data['score']`（問い合わせ）が同じ文脈で行われていました。これを `_get_score`（値のみ取得）と `_update_score`（状態のみ変更）という2つの関数に分離しました。\n`run` 関数内では、まず現在の値を確認し、更新処理を実行した後に最新の値を取得する順序で呼び出すことで、元の「加算後の値を返す」という副作用付きの挙動を維持しています。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 5.79,
+    "prompt_eval_count": 2920,
+    "eval_count": 330,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 35,
+  "name": "問い合わせと更新の分離",
+  "fixture_sha256": "a0767449c448d49548b036a47c5d8830b02a5cbbdad4bbde20585077271ee7e1",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

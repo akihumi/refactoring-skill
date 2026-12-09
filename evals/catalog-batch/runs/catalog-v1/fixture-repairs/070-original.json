@@ -1,0 +1,33 @@
+{
+  "id": 70,
+  "language": "python",
+  "source": "def run(items):\n    if not items or len(items) == 0:\n        return []\n    \n    result = []\n    for item in items:\n        if isinstance(item, int) and item > 0:\n            result.append(item * 2)\n    return result\n",
+  "cases": [
+    [],
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      10,
+      20
+    ],
+    [
+      "a",
+      5
+    ],
+    null,
+    [
+      0,
+      1,
+      2
+    ],
+    [],
+    [
+      true,
+      false
+    ]
+  ],
+  "cases_parser": "safe-literal-normalization"
+}

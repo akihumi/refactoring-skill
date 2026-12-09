@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "{\"home\": \"PermissionError\", \"network\": \"PermissionError\", \"outside_write\": \"PermissionError\"}\n",
+  "stderr": ""
+}

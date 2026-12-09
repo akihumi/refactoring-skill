@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 5, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 5,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 5, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 5,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    # Inline a function that is as short as its name and adds no clarity\n    result = value * 2\n    if result > 10:\n        return result - 5\n    else:\n        return result + 5\n",
+      "report": "```python\ndef run(value):\n    # Inline a function that is as short as its name and adds no clarity\n    result = value * 2\n    if result > 10:\n        return result - 5\n    else:\n        return result + 5\n```\n\n### 根拠\n項目31「関数のインライン化」を適用しました。\n`get_double`関数は引数に2を掛けるだけの単純な計算であり、その処理内容は呼び出し元の `value * 2` と同等です。この関数を定義して呼び出すよりも、直接式を展開した方がコードの行数が減り、実行フローが直感的になります。また、スコープ内の小さな関数が1回しか使われていない場合、インライン化は可読性を向上させます。\n\n**検査入力 `[1, 2, 3, 4, 5, 6, 7, 8]` の挙動確認:**\n- `value=1`: `1*2=2`, `2<=10` → `2+5=7`\n- `value=2`: `2*2=4`, `4<=10` → `4+5=9`\n- `value=3`: `3*2=6`, `6<=10` → `6+5=11`\n- `value=4`: `4*2=8`, `8<=10` → `8+5=13`\n- `value=5`: `5*2=10`, `10<=10` → `10+5=15`\n- `value=6`: `6*2=12`, `12>10` → `12-5=7`\n- `value=7`: `7*2=14`, `14>10` → `14-5=9`\n- `value=8`: `8*2=16`, `16>10` → `16-5=11`\n\n元のコードと論理的に同一の動作を保証しています。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 8.84,
+    "prompt_eval_count": 2909,
+    "eval_count": 460,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 31,
+  "name": "関数のインライン化",
+  "fixture_sha256": "cb2c956d0e1e1f122432a92ec2da86367bdabb94580baf2aa2c012f5e674855b",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

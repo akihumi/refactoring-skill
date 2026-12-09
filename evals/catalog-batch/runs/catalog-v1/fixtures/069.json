@@ -1,0 +1,16 @@
+{
+  "id": 69,
+  "language": "python",
+  "source": "def run(shape_type):\n    if shape_type == \"circle\":\n        return \"Circle Area\"\n    elif shape_type == \"square\":\n        return \"Square Area\"\n    elif shape_type == \"triangle\":\n        return \"Triangle Area\"\n    else:\n        return \"Unknown Shape\"\n",
+  "cases": [
+    "circle",
+    "square",
+    "triangle",
+    "hexagon",
+    "",
+    null,
+    0,
+    "CIRCLE"
+  ],
+  "cases_parser": "safe-literal-normalization"
+}

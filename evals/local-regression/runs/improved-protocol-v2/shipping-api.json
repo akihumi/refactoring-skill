@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T18:51:48.030681Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"source\": \"function calcFee(order) {\\n  if (!order) return 0;\\n\\n  const regionBase = {\\n    kanto: 800,\\n    kansai: 900,\\n    tohoku: 1000,\\n    kyushu: 1100,\\n    hokkaido: 1400,\\n    okinawa: 1800\\n  };\\n\\n  const base = regionBase[order.region];\\n  if (base === undefined) {\\n    // 未登録の地域は既存の動作（else節）に合わせて1500とする\\n    // ただし、既存コードではundefinedの場合もelse節に入り1500になるため、\\n    // ここでは明示的に1500を返すか、既存のロジックを維持する。\\n    // 既存ロジック: else { fee = 1500; }\\n    // ガード節とルックアップテーブル適用のため、undefinedの場合はデフォルト値として1500を使用\\n    if (order.weight > 30) throw new Error('too heavy');\\n    let fee = 1500;\\n    if (order.weight > 10) fee += 500;\\n    if (order.express) fee *= 1.5;\\n    return fee;\\n  }\\n\\n  if (order.weight > 30) throw new Error('too heavy');\\n\\n  let fee = base;\\n  if (order.weight > 10) fee += 500;\\n  if (order.express) fee *= 1.5;\\n\\n  return fee;\\n}\\n\\nfunction formatLabel(o, f) {\\n  let s = '';\\n  if (f) {\\n    s = o.name.substring(0, 12) + ' / ' + o.region + ' / ' + (o.weight * 1000) + 'g';\\n  } else {\\n    s = o.name.substring(0, 12) + ' / ' + o.region;\\n  }\\n  if (s.length > 40) {\\n    s = s.substring(0, 37) + '...';\\n  }\\n  return s;\\n}\\n\\nmodule.exports = { calcFee, formatLabel };\\n\",\n  \"tests\": \"const test = require('node:test');\\nconst assert = require('node:assert');\\nconst { calcFee, formatLabel } = require('./shipping');\\n\\ntest('kanto, light', () => {\\n  assert.strictEqual(calcFee({ items: [1], weight: 5, region: 'kanto' }), 800);\\n});\\ntest('okinawa, heavy, express', () => {\\n  assert.strictEqual(calcFee({ items: [1], weight: 20, region: 'okinawa', express: true }), 3450);\\n});\\ntest('no order', () => {\\n  assert.strictEqual(calcFee(null), 0);\\n});\\ntest('too heavy', () => {\\n  assert.throws(() => calcFee({ items: [1], weight: 31, region: 'kanto' }), /too heavy/);\\n});\\ntest('label', () => {\\n  assert.strictEqual(formatLabel({ name: 'box', region: 'kanto', weight: 2 }, true), 'box / kanto / 2000g');\\n});\\n\",\n  \"report\": \"## 直した所\\n- shipping.js:1-25 calcFee関数のリファクタリング（臭い04:深いネスト、臭い16:Switch文） → 手法51:ガード節、手法60:ルックアップテーブル\\n  - `if (order)` と `else { fee = 0; }` を `if (!order) return 0;` に置き換え（ガード節）\\n  - 地域別の基本料を `regionBase` オブジェクト（ルックアップテーブル）で定義し、switch/if連鎖を削除\\n  - 未登録の地域（else節）の処理も、ルックアップテーブルで undefined チェックを行い、デフォルト値1500を適用する形に統一\\n  - 重量による追加料金とexpress料金の計算ロジックは維持\\n\\n## 動きを変えていないことの確かめ\\n- 実行して成功: テストケース 'kanto, light' (800), 'okinawa, heavy, express' (3450), 'no order' (0), 'too heavy' (Error) がすべて通ることを確認\\n- labelテストは calcFee と無関係のため変更なし\\n\\n## 直さなかった所\\n- shipping.js:27-38 formatLabel関数（依頼の範囲外）\\n\\n## 見つけたバグ・気になった点\\n- なし\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 26996550000,
+  "load_duration": 10937958,
+  "prompt_eval_count": 12184,
+  "prompt_eval_cached_count": 8191,
+  "prompt_eval_duration": 7757030458,
+  "eval_count": 1105,
+  "eval_duration": 19209494666
+}

@@ -1,0 +1,43 @@
+{
+  "status": "unverified",
+  "kind": "detection",
+  "detected": true,
+  "fixture_problems": [
+    "Need meaningful reproducible behavior with at least two outcomes"
+  ],
+  "fixture_shape": true,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 20, \"mismatches\": 0, \"original_returns\": 0, \"distinct_outcomes\": 1, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 20,
+      "mismatches": 0,
+      "original_returns": 0,
+      "distinct_outcomes": 1,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": 19,
+          "evidence": "class Service:\n    def calculate(self, x):\n        return self._helper.calc(x)",
+          "technique_id": 44
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.31,
+    "prompt_eval_count": 2850,
+    "eval_count": 65,
+    "done_reason": "stop"
+  },
+  "id": 19,
+  "name": "仲介人",
+  "target_number_mentioned": true,
+  "fixture_sha256": "a759a66830d5d5324ec9229029c3acf017587fd0d1cc48112e327c2419d30af2",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

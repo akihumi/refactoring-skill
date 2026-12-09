@@ -1,0 +1,21 @@
+{
+  "result_records": 100,
+  "actual_model_response_payloads": 100,
+  "actual_model_names": [
+    "qwen3.6:35b"
+  ],
+  "frozen_code_fixtures": 75,
+  "fixed_skill_matches_manifest": true,
+  "script_sha256": {
+    "evals/local-regression/run.py": "e84930df168145d43067c57e968abb72d691cd8c708aa8be6e88099521349fbc",
+    "evals/local-regression/recheck.py": "4c717d4b03a8d88232115d30f2b730164e4bbf9f1c3bcc5f346f2f903c402c6d",
+    "evals/catalog-batch/run_catalog.py": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15",
+    "evals/catalog-batch/regrade.py": "a9fccde396cf3921ed45c7d07692e1cfbe4be59e147289217068717da91dba1b",
+    "evals/catalog-batch/self_check.py": "7f6b0186b6ea9636993217c7ff9cce0dd02d0298ab76bd1cb25308b98ccd8699"
+  },
+  "resume_without_model_generation": {
+    "completed_resume_model_calls": 0,
+    "passed": true
+  },
+  "self_check_tests_passed": 6
+}

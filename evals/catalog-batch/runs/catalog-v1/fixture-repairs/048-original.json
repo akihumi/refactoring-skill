@@ -1,0 +1,15 @@
+{
+  "id": 48,
+  "language": "python",
+  "source": "class Base:\n    def get_name(self):\n        return 'base'\n\nclass Child1(Base):\n    def get_name(self):\n        return 'child1'\n\nclass Child2(Base):\n    def get_name(self):\n        return 'child2'\n\ndef run(value):\n    if value == 'c1':\n        return Child1().get_name()\n    elif value == 'c2':\n        return Child2().get_name()\n    else:\n        return Base().get_name()",
+  "cases": [
+    "c1",
+    "c2",
+    "base",
+    "c1",
+    "c2",
+    "base",
+    "c1",
+    "c2"
+  ]
+}

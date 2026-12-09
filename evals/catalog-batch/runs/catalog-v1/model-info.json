@@ -1,0 +1,22 @@
+{
+  "name": "qwen3.6:35b",
+  "model": "qwen3.6:35b",
+  "modified_at": "2026-11-28T23:10:24.965132351+09:00",
+  "size": 23105798956,
+  "digest": "0ce5ff81f9ffdf89dd8192ca7b5d34cefd8996a875b3aaaaafaf5c4813569eba",
+  "details": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "",
+    "families": null,
+    "parameter_size": "",
+    "quantization_level": "nvfp4",
+    "runner": "mlx"
+  },
+  "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ]
+}

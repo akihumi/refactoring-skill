@@ -1,0 +1,15 @@
+{
+  "id": 32,
+  "language": "python",
+  "source": "def run(value):\n    # Variable used for both display string and calculation\n    temp = str(value)\n    if value > 0:\n        calc_result = int(temp) + 10\n        return f\"Result: {temp} is now {calc_result}\"\n    else:\n        calc_result = int(temp) - 10\n        return f\"Result: {temp} is now {calc_result}\"",
+  "cases": [
+    5,
+    10,
+    -5,
+    -10,
+    0,
+    1,
+    -1,
+    100
+  ]
+}

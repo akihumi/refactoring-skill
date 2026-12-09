@@ -1,0 +1,28 @@
+{
+  "id": 19,
+  "language": "python",
+  "source": "class Service:\n    def calculate(self, x):\n        return self._helper.calc(x)\n\nclass Helper:\n    def calc(self, x):\n        return x * 2\n\ndef run(value):\n    s = Service()\n    return s.calculate(value)\n",
+  "cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "cases_parser": "json"
+}

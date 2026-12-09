@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 6, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 6,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 6, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 6,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格\n    base_price = value\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    \n    # 丸め処理\n    final_price = round(total_price, 2)\n    \n    # 結果整形\n    result = {\n        'original': base_price,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result\n\ndef calculate_tax_included_price(base_price):\n    \"\"\"税込み価格を計算する\"\"\"\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    return round(total_price, 2), tax_amount\n\n# run関数の内部ロジックをcalculate_tax_included_priceに抽出し、runから呼び出す形に変更\ndef run_refactored(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格（関数の抽出）\n    final_price, tax_amount = calculate_tax_included_price(value)\n    \n    # 結果整形\n    result = {\n        'original': value,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result\n\n# 元のrun関数の挙動を維持するために、run_refactoredをrunとしてエイリアスするか、\n# 要件「公開入口run(value)と挙動を保存する」を満たすため、\n# 実際の出力はrun_refactoredの結果を使用するが、\n# 問題文の「対象手法に必要な変更だけを行う」という指示に従い、\n# run関数そのものを修正して抽出した関数を呼ぶ形にするのが最も自然。\n# ただし、上記コードブロック内で定義したrun_refactoredを最終的なrunとして扱うか、\n# 既存のrunを上書きするかだが、Pythonでは後から定義されたものが有効になるため、\n# ここでは明確に「run」が抽出後のロジックを持つことを示す。\n\n# 実際の実行用コードブロックでは、上記のrun_refactoredをrunとして再定義する形を取る。\ndef run(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格（関数の抽出）\n    final_price, tax_amount = calculate_tax_included_price(value)\n    \n    # 結果整形\n    result = {\n        'original': value,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result\n\ndef calculate_tax_included_price(base_price):\n    \"\"\"税込み価格を計算する\"\"\"\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    return round(total_price, 2), tax_amount\n",
+      "report": "```python\ndef run(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格\n    base_price = value\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    \n    # 丸め処理\n    final_price = round(total_price, 2)\n    \n    # 結果整形\n    result = {\n        'original': base_price,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result\n\ndef calculate_tax_included_price(base_price):\n    \"\"\"税込み価格を計算する\"\"\"\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    return round(total_price, 2), tax_amount\n\n# run関数の内部ロジックをcalculate_tax_included_priceに抽出し、runから呼び出す形に変更\ndef run_refactored(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格（関数の抽出）\n    final_price, tax_amount = calculate_tax_included_price(value)\n    \n    # 結果整形\n    result = {\n        'original': value,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result\n\n# 元のrun関数の挙動を維持するために、run_refactoredをrunとしてエイリアスするか、\n# 要件「公開入口run(value)と挙動を保存する」を満たすため、\n# 実際の出力はrun_refactoredの結果を使用するが、\n# 問題文の「対象手法に必要な変更だけを行う」という指示に従い、\n# run関数そのものを修正して抽出した関数を呼ぶ形にするのが最も自然。\n# ただし、上記コードブロック内で定義したrun_refactoredを最終的なrunとして扱うか、\n# 既存のrunを上書きするかだが、Pythonでは後から定義されたものが有効になるため、\n# ここでは明確に「run」が抽出後のロジックを持つことを示す。\n\n# 実際の実行用コードブロックでは、上記のrun_refactoredをrunとして再定義する形を取る。\ndef run(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格（関数の抽出）\n    final_price, tax_amount = calculate_tax_included_price(value)\n    \n    # 結果整形\n    result = {\n        'original': value,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result\n\ndef calculate_tax_included_price(base_price):\n    \"\"\"税込み価格を計算する\"\"\"\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    return round(total_price, 2), tax_amount\n```\n\n### 根拠\n項目26「関数の抽出」を適用しました。\n元の`run`関数内には、税込み価格の計算ロジック（基本計算と丸め処理）が記述されていました。この部分を独立した`calculate_tax_included_price`関数として抽出し、`run`関数からはその呼び出しのみを行うように変更しました。これにより、`run`関数の可読性が向上し、税計算ロジックの再利用性が高まりました。また、`base_price`変数は`value`と同一であるため、`calculate_tax_included_price`への引数として直接`value`を渡すように整理しました。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 15.81,
+    "prompt_eval_count": 3012,
+    "eval_count": 854,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 26,
+  "name": "関数の抽出",
+  "fixture_sha256": "9c50c986ac8fbd2f29844046a93b955e552fb00155631a18800e8799e06b2617",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

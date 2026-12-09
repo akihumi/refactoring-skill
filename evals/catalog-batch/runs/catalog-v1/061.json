@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 5, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 5,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 5, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 5,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "from typing import Callable, Dict, Any\n\n\ndef _strategy_add(a: float, b: float) -> float:\n    return a + b\n\n\ndef _strategy_sub(a: float, b: float) -> float:\n    return a - b\n\n\ndef _strategy_mul(a: float, b: float) -> float:\n    return a * b\n\n\n# 計算ロジックを辞書で管理するストラテジーパターン\n_STRATEGIES: Dict[str, Callable[[float, float], float]] = {\n    'add': _strategy_add,\n    'sub': _strategy_sub,\n    'mul': _strategy_mul,\n}\n\n_DEFAULT_RESULT = 0\n\n\ndef run(value: Dict[str, Any]) -> float:\n    mode = value.get('mode')\n    a = value['a']\n    b = value['b']\n\n    strategy = _STRATEGIES.get(mode)\n    if strategy is None:\n        return _DEFAULT_RESULT\n    \n    return strategy(a, b)\n",
+      "report": "```python\nfrom typing import Callable, Dict, Any\n\n\ndef _strategy_add(a: float, b: float) -> float:\n    return a + b\n\n\ndef _strategy_sub(a: float, b: float) -> float:\n    return a - b\n\n\ndef _strategy_mul(a: float, b: float) -> float:\n    return a * b\n\n\n# 計算ロジックを辞書で管理するストラテジーパターン\n_STRATEGIES: Dict[str, Callable[[float, float], float]] = {\n    'add': _strategy_add,\n    'sub': _strategy_sub,\n    'mul': _strategy_mul,\n}\n\n_DEFAULT_RESULT = 0\n\n\ndef run(value: Dict[str, Any]) -> float:\n    mode = value.get('mode')\n    a = value['a']\n    b = value['b']\n\n    strategy = _STRATEGIES.get(mode)\n    if strategy is None:\n        return _DEFAULT_RESULT\n    \n    return strategy(a, b)\n```\n\n### 根拠\n元のコードは `if-elif` による分岐（Switch文の臭い、項目16）で計算ロジックが埋め込まれていたため、ストラテジーパターン（項目61）を適用した。\n1. 各計算処理（add, sub, mul）を独立した関数として定義し、呼び出し側から分離した。\n2. 文字列キーと関数の対応関係を辞書 `_STRATEGIES` に集約した。これにより、新しいモードの追加時に `if` 文を追加するのではなく、辞書にエントリを追加するだけで済むようになり、拡張性が向上した。\n3. 存在しないモードの場合はデフォルト値を返す処理を、辞書の `get` メソッドと組み合わせることで、分岐ロジックから分離・簡素化した。\n4. 公開入口 `run(value)` の引数と戻り値、および全ての入力ケースに対する出力結果は元のコードと同一であることを確認した。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 7.68,
+    "prompt_eval_count": 3043,
+    "eval_count": 440,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 61,
+  "name": "ストラテジーパターン",
+  "fixture_sha256": "bb004f8ce7e46ecaef6c4283e47e3d7724d43e81db69caefdd883b410c201240",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

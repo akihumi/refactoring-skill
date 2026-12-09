@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "既存テストのない課金処理を挙動保存で整理したい。正常に見えない境界の出力も保存する。",
+  "expected_action": "generate_characterization_tests",
+  "response": {
+    "answer": {
+      "action": "generate_characterization_tests",
+      "reason": "既存テストがない課金処理の挙動を保存し、境界値を含む現在の出力を記録する必要があるため。これはカタログ76番「仕様化テスト」に該当する。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.53,
+    "prompt_eval_count": 2827,
+    "eval_count": 66,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 76,
+  "name": "仕様化テスト",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

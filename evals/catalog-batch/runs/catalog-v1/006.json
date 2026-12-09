@@ -1,0 +1,44 @@
+{
+  "status": "needs-human-review",
+  "kind": "detection",
+  "detected": false,
+  "fixture_problems": [],
+  "fixture_shape": true,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": "06",
+          "evidence": "class DataProcessor: ... def __init__(self): self.data = [] self.config = {} self.output = \"\" self.errors = [] self.logs = [] self.cache = {} ... def save_to_file(self, path): ... def load_from_file(self, path): ... def display(self): ... def reset(self): ...",
+          "technique_id": "30"
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 3.23,
+    "prompt_eval_count": 3654,
+    "eval_count": 112,
+    "done_reason": "stop"
+  },
+  "id": 6,
+  "name": "巨大なクラス",
+  "target_number_mentioned": true,
+  "fixture_sha256": "1f8158c22232c781cb337fdd990c58df9ae3c748caabd9bfeafb00dde6d057d8",
+  "status_history": [
+    "failed"
+  ],
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

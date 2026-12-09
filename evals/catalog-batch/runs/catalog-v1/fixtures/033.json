@@ -1,0 +1,40 @@
+{
+  "id": 33,
+  "language": "python",
+  "source": "def run(start_date, end_date):\n    # Two arguments always passed together\n    if start_date > end_date:\n        return \"Invalid range\"\n    days = end_date - start_date\n    return f\"Duration: {days} days\"\n",
+  "cases": [
+    [
+      1,
+      10
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      0,
+      100
+    ],
+    [
+      100,
+      200
+    ],
+    [
+      -10,
+      10
+    ],
+    [
+      50,
+      60
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "cases_parser": "json"
+}

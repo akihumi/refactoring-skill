@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 2, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 2,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 2, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 2,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    # 項目29: 変数の抽出\n    # 式 (value * 1.1 + 50) の意味を「計算後の価格」などとして変数に抽出し、可読性を高める\n    calculated_price = value * 1.1 + 50\n    \n    if calculated_price > 1000:\n        return 'expensive'\n    else:\n        return 'cheap'\n",
+      "report": "```python\ndef run(value):\n    # 項目29: 変数の抽出\n    # 式 (value * 1.1 + 50) の意味を「計算後の価格」などとして変数に抽出し、可読性を高める\n    calculated_price = value * 1.1 + 50\n    \n    if calculated_price > 1000:\n        return 'expensive'\n    else:\n        return 'cheap'\n```\n\n### 根拠\n- **項目29（変数の抽出）の適用**: 元のコードでは `if` 文の中に `value * 1.1 + 50` という複雑な計算式が直接書かれており、その値が何を意味するか（ここでは「税率や手数料を加えた後の価格」など）が一目で分かりにくかった。\n- **可読性の向上**: この計算結果を `calculated_price` という変数に抽出することで、条件分岐の意図が明確になり、コードの読みやすさが向上した。\n- **挙動の保存**: 論理的な比較対象や戻り値は変更しておらず、入力 `[8500, 9000, ...]` に対する出力（'expensive' や 'cheap'）は元のコードと完全に一致する。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 5.99,
+    "prompt_eval_count": 2900,
+    "eval_count": 282,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 29,
+  "name": "変数の抽出",
+  "fixture_sha256": "2130076e8ff6fa34d517cb2d6c5adb29437f74ce1eb990f7e559b12466e1674d",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

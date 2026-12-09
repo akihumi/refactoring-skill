@@ -1,0 +1,15 @@
+{
+  "id": 15,
+  "language": "python",
+  "source": "def run(value):\n    # Primitive obsession: treating phone number as string without validation\n    if isinstance(value, str):\n        # Validation scattered in logic\n        if len(value) == 10 and value.isdigit():\n            return {'formatted': value[:3] + '-' + value[3:6] + '-' + value[6:], 'valid': True}\n        else:\n            return {'formatted': None, 'valid': False}\n    elif isinstance(value, int):\n        s = str(value)\n        if len(s) == 10:\n            return {'formatted': s[:3] + '-' + s[3:6] + '-' + s[6:], 'valid': True}\n        else:\n            return {'formatted': None, 'valid': False}\n    return {'formatted': None, 'valid': False}",
+  "cases": [
+    "1234567890",
+    "0000000000",
+    "123",
+    1234567890,
+    123,
+    null,
+    "abc",
+    true
+  ]
+}

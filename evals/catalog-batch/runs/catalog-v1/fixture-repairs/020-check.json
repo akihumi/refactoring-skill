@@ -1,0 +1,4 @@
+[
+  "Missing module-level def run(value); a method named run does not provide this entry point",
+  "Execution failed: Traceback (most recent call last):\n  File \"/private/var/folders/kf/8r1dwt_n3dzd73cs3q7_pjsc0000gn/T/catalog-eval-h6yifqb5/compare.py\", line 15, in <module>\n    expected=observe(left.run,value);actual=observe(right.run,value);originals.append(expected)\n                     ^^^^^^^^\nAttributeError: module 'original' has no attribute 'run'\n"
+]

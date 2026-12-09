@@ -1,0 +1,15 @@
+{
+  "id": 44,
+  "language": "python",
+  "source": "class Service:\n    def do_work(self, x):\n        return x + 1\n\nclass Middleman:\n    def __init__(self):\n        self.service = Service()\n    \n    # 横流しだけのメソッド\n    def run(self, value):\n        return self.service.do_work(value)",
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

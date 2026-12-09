@@ -1,0 +1,46 @@
+{
+  "status": "unverified",
+  "kind": "detection",
+  "detected": true,
+  "fixture_problems": [],
+  "fixture_shape": false,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 7, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 7,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": 11,
+          "evidence": "if isinstance(value, str):\n        if len(value) > 0:\n            if value[0] == 'A':\n                result = 'Start'\n                is_valid = True\n            elif value[0] == 'B':\n                if len(value) > 1:\n                    result = 'Middle'\n                    is_valid = True\n                else:\n                    result = 'Error'\n            else:\n                result = 'Other'\n        else:\n            result = 'Empty'\n    elif isinstance(value, int):\n        if value > 0:\n            result = 'Positive'\n            is_valid = True\n        else:\n            result = 'NonPositive'\n    else:\n        result = 'Unknown'",
+          "technique_id": 51
+        },
+        {
+          "id": 11,
+          "evidence": "if is_valid and processed == False:\n        return {'status': 'ok', 'value': result}\n    else:\n        return {'status': 'fail', 'value': result}",
+          "technique_id": 58
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 4.35,
+    "prompt_eval_count": 3048,
+    "eval_count": 278,
+    "done_reason": "stop"
+  },
+  "id": 11,
+  "name": "スパゲッティコード",
+  "target_number_mentioned": true,
+  "fixture_sha256": "5d45e6a2d3a96d50a5eb8be1c2277a92c3f1ecb4f4f70fc6ca3e0422dfe62886",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

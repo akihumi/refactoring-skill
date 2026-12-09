@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T18:59:48.668552Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"items\": [\n    {\n      \"id\": 31,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # Inline a function that is as short as its name and adds no clarity\\n    def get_double(x):\\n        return x * 2\\n    \\n    result = get_double(value)\\n    if result > 10:\\n        return result - 5\\n    else:\\n        return result + 5\",\n      \"cases\": [1, 2, 3, 4, 5, 6, 7, 8]\n    },\n    {\n      \"id\": 32,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # Variable used for both display string and calculation\\n    temp = str(value)\\n    if value > 0:\\n        calc_result = int(temp) + 10\\n        return f\\\"Result: {temp} is now {calc_result}\\\"\\n    else:\\n        calc_result = int(temp) - 10\\n        return f\\\"Result: {temp} is now {calc_result}\\\"\",\n      \"cases\": [5, 10, -5, -10, 0, 1, -1, 100]\n    },\n    {\n      \"id\": 33,\n      \"language\": \"python\",\n      \"source\": \"def run(start_date, end_date):\\n    # Two arguments always passed together\\n    if start_date > end_date:\\n        return \\\"Invalid range\\\"\\n    days = end_date - start_date\\n    return f\\\"Duration: {days} days\\\"\",\n      \"cases\": [[1, 10], [10, 1], [5, 5], [0, 100], [100, 200], [-10, 10], [50, 60], [1, 2]]\n    },\n    {\n      \"id\": 34,\n      \"language\": \"python\",\n      \"source\": \"def run(value, is_upper):\\n    # Boolean flag changes behavior\\n    if is_upper:\\n        return str(value).upper()\\n    else:\\n        return str(value).lower()\",\n      \"cases\": [{\"value\": \"hello\", \"is_upper\": True}, {\\\"value\\\": \\\"hello\\\", \\\"is_upper\\\": False}, {\\\"value\\\": \\\"World\\\", \\\"is_upper\\\": True}, {\\\"value\\\": \\\"World\\\", \\\"is_upper\\\": False}, {\\\"value\\\": \\\"123\\\", \\\"is_upper\\\": True}, {\\\"value\\\": \\\"123\\\", \\\"is_upper\\\": False}, {\\\"value\\\": \\\"ABC\\\", \\\"is_upper\\\": True}, {\\\"value\\\": \\\"abc\\\", \\\"is_upper\\\": False}]\n    },\n    {\n      \"id\": 35,\n      \"language\": \"python\",\n      \"source\": \"def run(data):\\n    # Query and update mixed\\n    if 'score' in data:\\n        data['score'] += 10\\n        return data['score']\\n    else:\\n        return 0\",\n      \"cases\": [{\"score\": 5}, {\"score\": 10}, {}, {\"score\": 0}, {\"score\": 100}, {\"other\": 1}, {\"score\": -5}, {\"score\": 99}]\n    },\n    {\n      \"id\": 65,\n      \"language\": \"javascript\",\n      \"source\": \"function run(value) {\\n    return value * 2;\\n}\\nmodule.exports = { run };\",\n      \"cases\": [1, 2, 3, 4, 5, 6, 7, 8]\n    },\n    {\n      \"id\": 66,\n      \"language\": \"javascript\",\n      \"source\": \"function run(value) {\\n    if (value > 0) return value + 1;\\n    return value - 1;\\n}\\nmodule.exports = { run };\",\n      \"cases\": [1, 2, 3, 4, 5, 6, 7, 8]\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 13681615125,
+  "load_duration": 695417,
+  "prompt_eval_count": 990,
+  "prompt_eval_cached_count": 465,
+  "prompt_eval_duration": 1014253584,
+  "eval_count": 932,
+  "eval_duration": 12664824584
+}

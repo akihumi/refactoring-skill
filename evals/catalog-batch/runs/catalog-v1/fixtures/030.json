@@ -1,0 +1,30 @@
+{
+  "id": 30,
+  "language": "python",
+  "source": "class Order:\n    def __init__(self, amount, address):\n        self.amount = amount\n        self.address = address\n        \n    def get_total(self):\n        return self.amount * 1.1\n        \n    def get_shipping_info(self):\n        return f\"Ship to {self.address}\"\n\ndef run(value):\n    # valueは {'amount': 100, 'address': 'Tokyo'} のような辞書\n    if not isinstance(value, dict):\n        return None\n    order = Order(value.get('amount', 0), value.get('address', ''))\n    return {\n        'total': order.get_total(),\n        'shipping': order.get_shipping_info()\n    }",
+  "cases": [
+    {
+      "amount": 100,
+      "address": "Tokyo"
+    },
+    {
+      "amount": 0,
+      "address": ""
+    },
+    {
+      "amount": -50,
+      "address": "Osaka"
+    },
+    {
+      "amount": 1000,
+      "address": "Kyoto"
+    },
+    "invalid",
+    null,
+    {},
+    {
+      "amount": 9999,
+      "address": "Sapporo"
+    }
+  ]
+}

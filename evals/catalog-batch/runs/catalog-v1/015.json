@@ -1,0 +1,44 @@
+{
+  "status": "needs-human-review",
+  "kind": "detection",
+  "detected": false,
+  "fixture_problems": [],
+  "fixture_shape": null,
+  "fixture_shape_explanation": "semantic design smell requires human review of the generated fixture",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 3, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 3,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": 15,
+          "evidence": "def run(value): ... if isinstance(value, str): ... if len(value) == 10 and value.isdigit(): ... elif isinstance(value, int): ...",
+          "technique_id": 67
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.83,
+    "prompt_eval_count": 2993,
+    "eval_count": 78,
+    "done_reason": "stop"
+  },
+  "id": 15,
+  "name": "基本データ型への執着",
+  "target_number_mentioned": true,
+  "fixture_sha256": "e7d10f5abd0270d37f5eaabebb8aa62b54c769c9457b81cf7230738ba4fae263",
+  "status_history": [
+    "failed"
+  ],
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

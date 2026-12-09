@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "{\"home_read\": \"denied\", \"network\": \"denied\", \"outside_write\": \"denied\"}\n",
+  "stderr": ""
+}

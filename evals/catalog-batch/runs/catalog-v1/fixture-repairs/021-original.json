@@ -1,0 +1,10 @@
+{
+  "id": 21,
+  "language": "python",
+  "source": "class SimpleCalculator:\n    def add(self, a, b):\n        return a + b\n    \n    def subtract(self, a, b):\n        return a - b\n\ndef run(value):\n    calc = SimpleCalculator()\n    if value == 'add':\n        return calc.add(10, 5)\n    elif value == 'sub':\n        return calc.subtract(10, 5)\n    return None",
+  "cases": [
+    "add",
+    "sub",
+    "other"
+  ]
+}

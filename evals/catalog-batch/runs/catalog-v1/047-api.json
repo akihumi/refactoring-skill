@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:07:40.661494Z",
+  "message": {
+    "role": "assistant",
+    "content": "```python\nclass CounterManager:\n    def __init__(self):\n        self._counter = 0\n\n    def increment(self):\n        self._counter += 1\n        return self._counter\n\n    def get_count(self):\n        return self._counter\n\n    def reset(self):\n        self._counter = 0\n\ndef run(value):\n    manager = CounterManager()\n    if value == 'inc':\n        return manager.increment()\n    elif value == 'get':\n        return manager.get_count()\n    else:\n        manager.reset()\n        return 0\n```\n\n**根拠**\n元のコードはモジュールレベルのグローバル変数 `counter` を `global` キーワードで直接読み書きしていました。これは「47 変数のカプセル化」が指摘する「広い範囲から直接読み書きされる変数」に該当します。\n\n1.  **クラスへの抽出**: `counter` の状態と操作（increment, get_count, reset）を `CounterManager` クラスに集約しました。\n2.  **カプセル化**: インスタンス変数 `_counter` を定義し、外部からの直接アクセスを防ぎます。\n3.  **メソッドへの置き換え**: 関数 `increment`, `get_count`, `reset` はクラス内のメソッドとして実装し、内部状態を安全に操作できるようにしました。\n4.  **エントリポイントの変更**: `run` 関数は、新しい `CounterManager` のインスタンスを作成し、そのメソッドを呼び出す形に変更しました。これにより、グローバルスコープの変数依存が解消され、変数のカプセル化が完了します。\n\n※ 元の `run` は毎回新しい counter を生成するロジック（else節でreset後0返却）だったため、動作を維持するために `run` 内でインスタンスを生成しています。もし `run` が呼び出されるたびに状態がリセットされる意図であれば、この実装で正しく動きます。"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7423712834,
+  "load_duration": 1165625,
+  "prompt_eval_count": 2928,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 602914917,
+  "eval_count": 436,
+  "eval_duration": 6816847292
+}

@@ -1,0 +1,49 @@
+{
+  "status": "passed-detection-check",
+  "kind": "detection",
+  "detected": true,
+  "fixture_problems": [],
+  "fixture_shape": true,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": "07",
+          "evidence": "def process_data(data, filter_type, sort_order, limit_count, offset_value, include_details, format_output, validate_input):",
+          "technique_id": "33"
+        },
+        {
+          "id": "07",
+          "evidence": "    return process_data(\n        data=value.get(\"data\"),\n        filter_type=value.get(\"filter_type\"),\n        sort_order=value.get(\"sort_order\"),\n        limit_count=value.get(\"limit_count\"),\n        offset_value=value.get(\"offset_value\"),\n        include_details=value.get(\"include_details\"),\n        format_output=value.get(\"format_output\"),\n        validate_input=value.get(\"validate_input\")\n    )",
+          "technique_id": "33"
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 3.48,
+    "prompt_eval_count": 3121,
+    "eval_count": 208,
+    "done_reason": "stop"
+  },
+  "id": 7,
+  "name": "長すぎるパラメータリスト",
+  "target_number_mentioned": true,
+  "fixture_sha256": "7d213915280d430421f0ebe6eae1d740caaf20219f161c28867787754769b682",
+  "status_history": [
+    "failed"
+  ],
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

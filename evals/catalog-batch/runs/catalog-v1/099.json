@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "複雑な出力処理を整理する前に、固定入力と固定時刻で今の出力を保存し、後から比較できるようにしたい。",
+  "expected_action": "record_original_outputs",
+  "response": {
+    "answer": {
+      "action": "record_original_outputs",
+      "reason": "ユーザーは複雑な出力処理を整理する前に、固定入力と固定時刻を用いて現在の出力を保存し、後続のリファクタリング後の動作比較（ゴールデンマスター）を行いたいと依頼している。これはカタログ項目99「ゴールデンマスター」の具体的な実行手順であり、リファクタリング前後の振る舞いが一致していることを検証するための必須ステップである。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 2.19,
+    "prompt_eval_count": 2838,
+    "eval_count": 104,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 99,
+  "name": "ゴールデンマスター",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

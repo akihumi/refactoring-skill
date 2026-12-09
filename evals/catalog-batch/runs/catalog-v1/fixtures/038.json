@@ -1,0 +1,21 @@
+{
+  "id": 38,
+  "language": "python",
+  "source": "def calc_a(x):\n    return x * 2\n\ndef calc_b(x):\n    return x + 10\n\ndef calc_c(x):\n    return x - 5\n\ndef calc_d(x):\n    return x / 2.0\n\ndef calc_e(x):\n    return x ** 2\n\ndef calc_f(x):\n    return abs(x)\n\ndef run(value):\n    if not isinstance(value, (int, float)):\n        return 0\n    return calc_a(value) + calc_b(value) + calc_c(value) + calc_d(value) + calc_e(value) + calc_f(value)\n",
+  "cases": [
+    10,
+    -5,
+    0,
+    1.5,
+    100,
+    "str",
+    [],
+    [
+      1,
+      2
+    ],
+    null,
+    true
+  ],
+  "cases_parser": "safe-literal-normalization"
+}

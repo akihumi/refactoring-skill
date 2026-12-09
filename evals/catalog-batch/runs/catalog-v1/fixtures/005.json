@@ -1,0 +1,42 @@
+{
+  "id": 5,
+  "language": "python",
+  "source": "def run(value):\n    if not isinstance(value, int):\n        return None\n    \n    # Magic numbers used without explanation\n    if value > 86400:\n        return 'too_large'\n    elif value < 0:\n        return 'negative'\n    elif value == 3600:\n        return 'one_hour'\n    else:\n        return value * 2",
+  "cases": [
+    100,
+    86401,
+    -1,
+    3600,
+    0,
+    7200,
+    86400,
+    "string"
+  ],
+  "raw_cases": [
+    {
+      "input": 100
+    },
+    {
+      "input": 86401
+    },
+    {
+      "input": -1
+    },
+    {
+      "input": 3600
+    },
+    {
+      "input": 0
+    },
+    {
+      "input": 7200
+    },
+    {
+      "input": 86400
+    },
+    {
+      "input": "string"
+    }
+  ],
+  "input_normalization": "unwrapped the model's uniform input envelopes before evaluation"
+}

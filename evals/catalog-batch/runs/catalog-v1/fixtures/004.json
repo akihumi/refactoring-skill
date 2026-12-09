@@ -1,0 +1,84 @@
+{
+  "id": 4,
+  "language": "python",
+  "source": "def run(value):\n    if isinstance(value, list):\n        for item in value:\n            if isinstance(item, dict):\n                if 'key' in item:\n                    if item['key'] == 'valid':\n                        return {'status': 'ok', 'data': item}\n                    else:\n                        return {'status': 'invalid_key'}\n                else:\n                    return {'status': 'no_key'}\n            else:\n                return {'status': 'not_dict'}\n    else:\n        return {'status': 'not_list'}",
+  "cases": [
+    [
+      {
+        "key": "valid"
+      }
+    ],
+    [
+      {
+        "key": "invalid"
+      }
+    ],
+    [
+      {
+        "no_key": 1
+      }
+    ],
+    [
+      123
+    ],
+    [],
+    [
+      {
+        "key": "valid"
+      },
+      {
+        "key": "valid"
+      }
+    ],
+    "string",
+    null
+  ],
+  "raw_cases": [
+    {
+      "input": [
+        {
+          "key": "valid"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "key": "invalid"
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "no_key": 1
+        }
+      ]
+    },
+    {
+      "input": [
+        123
+      ]
+    },
+    {
+      "input": []
+    },
+    {
+      "input": [
+        {
+          "key": "valid"
+        },
+        {
+          "key": "valid"
+        }
+      ]
+    },
+    {
+      "input": "string"
+    },
+    {
+      "input": null
+    }
+  ],
+  "input_normalization": "unwrapped the model's uniform input envelopes before evaluation"
+}

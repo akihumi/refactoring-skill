@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "呼び出し元は渡した辞書を後から再利用する。依頼された整理で、その辞書を破壊的に更新する案がある。",
+  "expected_action": "preserve_inputs",
+  "response": {
+    "answer": {
+      "action": "preserve_inputs",
+      "reason": "呼び出し元が渡した辞書を後から再利用する必要があるため、破壊的な更新（in-place mutation）は動作の変更（バグの発生）につながる。リファクタリングの原則である「動きを変えない」に従い、元のデータを保持するか、コピーを作成して操作する方針を採用する必要がある。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.91,
+    "prompt_eval_count": 2813,
+    "eval_count": 90,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 95,
+  "name": "イミュータブル",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

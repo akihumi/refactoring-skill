@@ -1,0 +1,48 @@
+{
+  "id": 61,
+  "language": "python",
+  "source": "def run(value):\n    if value['mode'] == 'add':\n        return value['a'] + value['b']\n    elif value['mode'] == 'sub':\n        return value['a'] - value['b']\n    elif value['mode'] == 'mul':\n        return value['a'] * value['b']\n    else:\n        return 0\n",
+  "cases": [
+    {
+      "mode": "add",
+      "a": 1,
+      "b": 2
+    },
+    {
+      "mode": "sub",
+      "a": 5,
+      "b": 3
+    },
+    {
+      "mode": "mul",
+      "a": 4,
+      "b": 5
+    },
+    {
+      "mode": "add",
+      "a": -1,
+      "b": 1
+    },
+    {
+      "mode": "sub",
+      "a": 0,
+      "b": 0
+    },
+    {
+      "mode": "mul",
+      "a": 10,
+      "b": 0
+    },
+    {
+      "mode": "unknown",
+      "a": 1,
+      "b": 1
+    },
+    {
+      "mode": "add",
+      "a": 100,
+      "b": 200
+    }
+  ],
+  "cases_parser": "json"
+}

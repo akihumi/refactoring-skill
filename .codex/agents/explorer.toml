@@ -1,0 +1,5 @@
+name = "explorer"
+description = "コードベースの構造、依存関係、および関連ファイルを高速に調査する。"
+model = "gpt-6-luna"
+model_reasoning_effort = "high"
+developer_instructions = "ファイル探索と参照箇所の特定に特化し、ファイルの書き換えは行わないこと。"

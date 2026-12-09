@@ -1,0 +1,48 @@
+{
+  "status": "needs-human-review",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": false,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    if not isinstance(value, dict):\n        raise ValueError(\"Input must be a dict\")\n    \n    # フェイルファスト: 'num'キーの存在チェックと型チェックを1つに統合し、\n    # 不正な入力が奥（計算処理）へ流れ込む前に即座にエラーとする。\n    if 'num' not in value or not isinstance(value['num'], (int, float)):\n        raise ValueError(\"'num' must be a numeric value\")\n        \n    return value['num'] * 2\n",
+      "report": "```python\ndef run(value):\n    if not isinstance(value, dict):\n        raise ValueError(\"Input must be a dict\")\n    \n    # フェイルファスト: 'num'キーの存在チェックと型チェックを1つに統合し、\n    # 不正な入力が奥（計算処理）へ流れ込む前に即座にエラーとする。\n    if 'num' not in value or not isinstance(value['num'], (int, float)):\n        raise ValueError(\"'num' must be a numeric value\")\n        \n    return value['num'] * 2\n```\n\n### 根拠\n項目62「フェイルファスト」を適用しました。\n元のコードでは、`'num'`の存在チェックと型チェックが別々の`if`文で実行されていました。これにより、`'num'`が存在しない場合でも、次の行で`KeyError`が発生するリスクや、論理的な分岐が冗長になっていました。\n\n変更点：\n1.  `'num'`の存在チェックと型チェックを1つの条件式に統合しました。\n2.  不正な入力が計算処理（`value['num'] * 2`）に進む前に、早期にエラーを発生させる構造を明確にしました。\n3.  既存の公開入口 `run(value)` のシグネチャと、正常系・異常系の挙動（戻り値、例外の種類とメッセージ）は維持しています。\n\n検査入力のうち、`num`が数値であるものは正しく2倍され、`num`がない場合や数値でない場合は適切なエラーで停止します。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 6.16,
+    "prompt_eval_count": 2955,
+    "eval_count": 347,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 62,
+  "name": "フェイルファスト",
+  "fixture_sha256": "e9ecddbd7e33736e4aea19fe9560917a2fddf85b53a1a9e8cbf5c81da23655d0",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

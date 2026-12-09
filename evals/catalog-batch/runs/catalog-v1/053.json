@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 6, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 6,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 6, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 6,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    x = value.get('x')\n    y = value.get('y')\n    \n    if x == 0 or y == 0:\n        return {'result': 'zero_x' if x == 0 else 'zero_y'}\n    \n    return {'result': 'both_non_zero', 'sum': x + y}\n",
+      "report": "```python\ndef run(value):\n    x = value.get('x')\n    y = value.get('y')\n    \n    if x == 0 or y == 0:\n        return {'result': 'zero_x' if x == 0 else 'zero_y'}\n    \n    return {'result': 'both_non_zero', 'sum': x + y}\n```\n\n### 根拠\n項目53「条件記述の統合」を適用しました。\n元のコードでは `x == 0` と `y == 0` のいずれかが成立した場合に早期リターンしていましたが、これらを `if x == 0 or y == 0:` という1つの条件式に統合しました。\nまた、返却値の `'result'` が `x==0` か `y==0` かによって異なるため、三項演算子を用いて条件分岐を内包させ、ロジックを整理しました。これにより、重複するガード節が1つにまとめられ、可読性が向上しています。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 4.08,
+    "prompt_eval_count": 3005,
+    "eval_count": 222,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 53,
+  "name": "条件記述の統合",
+  "fixture_sha256": "49eabe067682377206c004e190981ebec225046feb915b38573465ffec238c29",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

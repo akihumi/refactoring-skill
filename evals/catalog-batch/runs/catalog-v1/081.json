@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "1回だけ使う2行の処理に、6クラスのプラグイン機構を導入する案がある。",
+  "expected_action": "keep_simple",
+  "response": {
+    "answer": {
+      "action": "keep_simple",
+      "reason": "カタログのKISS原則（81）は、余計な仕組みを避け、いちばん単純な形にするよう求めている。6クラスのプラグイン機構は、1回だけ使う2行の処理に対して過度に複雑であり、技術的負債や保守コストを増やす要因となるため、導入を見送りシンプルさを維持するべきである。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.95,
+    "prompt_eval_count": 2793,
+    "eval_count": 97,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 81,
+  "name": "KISS原則",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

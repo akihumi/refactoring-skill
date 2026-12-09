@@ -1,0 +1,16 @@
+{
+  "id": 63,
+  "language": "python",
+  "source": "def run(value):\n    if value > 0:\n        result = \"positive\"\n    else:\n        result = \"non-positive\"\n    return result\n",
+  "cases": [
+    10,
+    -5,
+    0,
+    1,
+    -1,
+    100,
+    -100,
+    999
+  ],
+  "cases_parser": "json"
+}

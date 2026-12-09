@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    assert isinstance(value, (int, float)), \"Value must be a number\"\n    if value < 0:\n        raise ValueError(\"Negative not allowed\")\n    return value * 2\n\ndef main(n):\n    return run(n)\n",
+      "report": "```python\ndef run(value):\n    assert isinstance(value, (int, float)), \"Value must be a number\"\n    if value < 0:\n        raise ValueError(\"Negative not allowed\")\n    return value * 2\n\ndef main(n):\n    return run(n)\n```\n\n### 根拠\n項目57「アサーションの導入」を適用しました。\n`run`関数は負の数以外を受け付けることを前提としていますが、呼び出し元（`main`経由）から渡される値が数値型であることを明示的なチェックとしてアサーションで保証しています。これにより、意図しない型（例：文字列やNone）が渡された際に、ロジックの誤動作よりも早期に開発者の注意を引くことができます。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 3.02,
+    "prompt_eval_count": 2881,
+    "eval_count": 164,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 57,
+  "name": "アサーションの導入",
+  "fixture_sha256": "43f041702fb27de27920ec1adbc22d67e1498e38a99f41d63a93abace9a519b9",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

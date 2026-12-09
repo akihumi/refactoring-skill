@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:04:11.177978Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"findings\": [\n    {\n      \"id\": \"04\",\n      \"evidence\": \"if isinstance(value, list):\\n        for item in value:\\n            if isinstance(item, dict):\\n                if 'key' in item:\\n                    if item['key'] == 'valid':\",\n      \"technique_id\": \"51\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1786344083,
+  "load_duration": 2947208,
+  "prompt_eval_count": 2924,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 653690042,
+  "eval_count": 88,
+  "eval_duration": 1116303250
+}

@@ -1,0 +1,40 @@
+{
+  "id": 34,
+  "language": "python",
+  "source": "def run(value, is_upper):\n    # Boolean flag changes behavior\n    if is_upper:\n        return str(value).upper()\n    else:\n        return str(value).lower()\n",
+  "cases": [
+    {
+      "value": "hello",
+      "is_upper": true
+    },
+    {
+      "value": "hello",
+      "is_upper": false
+    },
+    {
+      "value": "World",
+      "is_upper": true
+    },
+    {
+      "value": "World",
+      "is_upper": false
+    },
+    {
+      "value": "123",
+      "is_upper": true
+    },
+    {
+      "value": "123",
+      "is_upper": false
+    },
+    {
+      "value": "ABC",
+      "is_upper": true
+    },
+    {
+      "value": "abc",
+      "is_upper": false
+    }
+  ],
+  "cases_parser": "json"
+}

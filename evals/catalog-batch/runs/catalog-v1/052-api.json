@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:08:45.36485Z",
+  "message": {
+    "role": "assistant",
+    "content": "```python\ndef run(value):\n    month = value.get('month')\n    is_holiday = value.get('is_holiday', False)\n    \n    if _is_valid_month(month) and _is_summer(month) and is_holiday:\n        return {'status': 'summer_holiday'}\n    elif _is_valid_month(month) and _is_winter(month):\n        return {'status': 'winter'}\n    else:\n        return {'status': 'normal'}\n\ndef _is_valid_month(month):\n    return month is not None and isinstance(month, int)\n\ndef _is_summer(month):\n    return 6 <= month <= 8\n\ndef _is_winter(month):\n    return month < 3 or month > 10\n```\n\n### 根拠\n項目52「条件記述の分解」を適用しました。\n元の `if` 文には、月が有効な整数であるか、夏季（6-8月）か、冬季（1-2月または11-12月）かといった複数の論理が混在しており、何を確認しているのか直感的に理解しにくい状態でした。\n\nこれらを `_is_valid_month`, `_is_summer`, `_is_winter` という意味のある名前の関数へ抽出し分解することで、`run` 関数の条件式が「夏季かつ休日か」「冬季か」というビジネスロジックの意図を明確にしました。これにより、可読性が向上し、各条件の再テストや再利用が容易になります。"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5743369250,
+  "load_duration": 864166,
+  "prompt_eval_count": 3046,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 780617166,
+  "eval_count": 329,
+  "eval_duration": 4958492792
+}

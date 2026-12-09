@@ -1,0 +1,16 @@
+{
+  "id": 73,
+  "language": "python",
+  "source": "def run(state_code):\n    # Using multiple flags instead of a single state variable\n    is_open = (state_code == 1)\n    is_closed = (state_code == 2)\n    is_pending = (state_code == 3)\n    \n    if is_open and not is_closed:\n        return \"active\"\n    elif is_closed and not is_open:\n        return \"inactive\"\n    elif is_pending:\n        return \"waiting\"\n    else:\n        return \"unknown\"\n",
+  "cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cases_parser": "json"
+}

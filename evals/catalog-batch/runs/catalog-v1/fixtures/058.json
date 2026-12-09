@@ -1,0 +1,30 @@
+{
+  "id": 58,
+  "language": "python",
+  "source": "def run(items):\n    found = False\n    for item in items:\n        if item == 'target':\n            found = True\n            break\n    return found\n",
+  "cases": [
+    "target",
+    [],
+    [
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      "other"
+    ],
+    [
+      1,
+      "target"
+    ],
+    [
+      "a",
+      "b",
+      "target"
+    ],
+    []
+  ],
+  "cases_parser": "json"
+}

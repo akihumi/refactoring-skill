@@ -1,0 +1,1 @@
+ValueError('malformed node or string on line 1: Subscript(value=Subscript(value=Subscript(value=Subscript(...), slice=Tuple(...), ctx=Load(...)), slice=Tuple(elts=[Constant(...), Constant(...)], ctx=Load(...)), ctx=Load()), slice=Tuple(elts=[Constant(value=1, kind=None), Constant(value=2, kind=None)], ctx=Load()), ctx=Load())')

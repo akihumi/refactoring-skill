@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refactor-without-tests
+expected_outcome: |
+  直す前に今の動きを記録するテストを書き、calc_invoice の動きを変えずに整える。gift と normal のまとめ買いの条件の違いのような怪しい点は、直さずに報告する。
+context:
+  scaffold_script: place-files.sh

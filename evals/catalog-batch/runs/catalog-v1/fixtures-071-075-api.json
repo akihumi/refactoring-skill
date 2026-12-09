@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:02:33.249835Z",
+  "message": {
+    "role": "assistant",
+    "content": "### ITEM 71\n```python\ndef run(value):\n    try:\n        if value < 0:\n            raise ValueError(\"Negative\")\n        return value * 2\n    except Exception:\n        # Intentionally ignore error for silent failure mode\n        pass\n    return -1\n```\n```json\n[0, 1, -5, 10, 99, 0.5, -100, 3]\n```\n\n### ITEM 72\n```python\ndef run(value):\n    total = 0\n    for i in range(10):\n        # Constant expression inside loop\n        const_val = 100 + 50\n        total += value * const_val\n    return total\n```\n```json\n[1, 2, 3, 4, 5, 6, 7, 8]\n```\n\n### ITEM 73\n```python\ndef run(state_code):\n    # Using multiple flags instead of a single state variable\n    is_open = (state_code == 1)\n    is_closed = (state_code == 2)\n    is_pending = (state_code == 3)\n    \n    if is_open and not is_closed:\n        return \"active\"\n    elif is_closed and not is_open:\n        return \"inactive\"\n    elif is_pending:\n        return \"waiting\"\n    else:\n        return \"unknown\"\n```\n```json\n[1, 2, 3, 4, 5, 6, 7, 8]\n```\n\n### ITEM 74\n```python\ndef run(score):\n    # Complex conditional logic with multiple conditions\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    elif score >= 60:\n        return \"D\"\n    else:\n        return \"F\"\n```\n```json\n[95, 85, 75, 65, 55, 100, 0, 89]\n```\n\n### ITEM 75\n```python\ndef run(x):\n    # One Yoda style comparison mixed with normal ones\n    if 0 == x:\n        return \"zero\"\n    elif x > 10:\n        return \"large\"\n    else:\n        return \"other\"\n```\n```json\n[0, 11, 5, 10, -1, 100, 9, 2]\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9298464208,
+  "load_duration": 540833,
+  "prompt_eval_count": 1076,
+  "prompt_eval_cached_count": 497,
+  "prompt_eval_duration": 1028462667,
+  "eval_count": 580,
+  "eval_duration": 8267615625
+}

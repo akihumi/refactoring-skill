@@ -1,0 +1,16 @@
+{
+  "id": 71,
+  "language": "python",
+  "source": "def run(value):\n    try:\n        if value < 0:\n            raise ValueError(\"Negative\")\n        return value * 2\n    except Exception:\n        # Intentionally ignore error for silent failure mode\n        pass\n    return -1\n",
+  "cases": [
+    0,
+    1,
+    -5,
+    10,
+    99,
+    0.5,
+    -100,
+    3
+  ],
+  "cases_parser": "json"
+}

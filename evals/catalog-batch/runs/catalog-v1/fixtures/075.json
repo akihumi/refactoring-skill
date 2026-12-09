@@ -1,0 +1,16 @@
+{
+  "id": 75,
+  "language": "python",
+  "source": "def run(x):\n    # One Yoda style comparison mixed with normal ones\n    if 0 == x:\n        return \"zero\"\n    elif x > 10:\n        return \"large\"\n    else:\n        return \"other\"\n",
+  "cases": [
+    0,
+    11,
+    5,
+    10,
+    -1,
+    100,
+    9,
+    2
+  ],
+  "cases_parser": "json"
+}

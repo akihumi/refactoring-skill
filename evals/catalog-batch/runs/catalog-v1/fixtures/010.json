@@ -1,0 +1,106 @@
+{
+  "id": 10,
+  "language": "python",
+  "source": "def calculate_price(base_price, tax_rate, discount):\n    price = base_price * (1 + tax_rate)\n    if discount > 0:\n        price -= discount\n    return price\n\ndef format_price(price):\n    return f\"${price:.2f}\"\n\ndef save_price(price):\n    print(f\"Saving {price}\")\n\ndef run(value):\n    base = value.get(\"base\", 100)\n    tax = value.get(\"tax\", 0.1)\n    disc = value.get(\"discount\", 0)\n    price = calculate_price(base, tax, disc)\n    formatted = format_price(price)\n    save_price(price)\n    return formatted",
+  "cases": [
+    {
+      "base": 100,
+      "tax": 0.1,
+      "discount": 0
+    },
+    {
+      "base": 100,
+      "tax": 0.2,
+      "discount": 10
+    },
+    {
+      "base": 50,
+      "tax": 0.0,
+      "discount": 5
+    },
+    {
+      "base": 1000,
+      "tax": 0.1,
+      "discount": 100
+    },
+    {
+      "base": 10,
+      "tax": 0.1,
+      "discount": 0
+    },
+    {
+      "base": 100,
+      "tax": 0.1,
+      "discount": -5
+    },
+    {
+      "base": 0,
+      "tax": 0.1,
+      "discount": 0
+    },
+    {
+      "base": 100,
+      "tax": 0.1,
+      "discount": 200
+    }
+  ],
+  "raw_cases": [
+    {
+      "input": {
+        "base": 100,
+        "tax": 0.1,
+        "discount": 0
+      }
+    },
+    {
+      "input": {
+        "base": 100,
+        "tax": 0.2,
+        "discount": 10
+      }
+    },
+    {
+      "input": {
+        "base": 50,
+        "tax": 0.0,
+        "discount": 5
+      }
+    },
+    {
+      "input": {
+        "base": 1000,
+        "tax": 0.1,
+        "discount": 100
+      }
+    },
+    {
+      "input": {
+        "base": 10,
+        "tax": 0.1,
+        "discount": 0
+      }
+    },
+    {
+      "input": {
+        "base": 100,
+        "tax": 0.1,
+        "discount": -5
+      }
+    },
+    {
+      "input": {
+        "base": 0,
+        "tax": 0.1,
+        "discount": 0
+      }
+    },
+    {
+      "input": {
+        "base": 100,
+        "tax": 0.1,
+        "discount": 200
+      }
+    }
+  ],
+  "input_normalization": "unwrapped the model's uniform input envelopes before evaluation"
+}

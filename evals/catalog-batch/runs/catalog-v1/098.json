@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "目標Aを試すとBが必要と判明し、BにはCが必要。試行で壊れた変更は取り消した。",
+  "expected_action": "resolve_leaf_dependencies_first",
+  "response": {
+    "answer": {
+      "action": "resolve_leaf_dependencies_first",
+      "reason": "ミカド法（98）の原則により、依存関係の木において前提のない葉（この場合C）から順に処理する必要がある。BはCに依存しているため、Cを先に解決してからBへ進むのが正しい順序である。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.89,
+    "prompt_eval_count": 2847,
+    "eval_count": 80,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 98,
+  "name": "ミカド法",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

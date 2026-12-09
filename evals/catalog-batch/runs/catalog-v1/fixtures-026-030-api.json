@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T18:59:34.981242Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"items\": [\n    {\n      \"id\": 26,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # 入力検証\\n    if not isinstance(value, (int, float)):\\n        return None\\n    if value < 0:\\n        return None\\n    \\n    # 基本計算：税込み価格\\n    base_price = value\\n    tax_rate = 0.1\\n    tax_amount = base_price * tax_rate\\n    total_price = base_price + tax_amount\\n    \\n    # 丸め処理\\n    final_price = round(total_price, 2)\\n    \\n    # 結果整形\\n    result = {\\n        'original': base_price,\\n        'tax': tax_amount,\\n        'total': final_price\\n    }\\n    return result\",\n      \"cases\": [100, 1000, 0.5, 1234.567, -1, \"abc\", None, 999999]\n    },\n    {\n      \"id\": 27,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    tmp = value * 1.1\\n    if tmp > 1000:\\n        return {'status': 'high', 'val': tmp}\\n    else:\\n        return {'status': 'low', 'val': tmp}\",\n      \"cases\": [500, 909, 909.09, 910, 1000, 2000, -100, 0]\n    },\n    {\n      \"id\": 28,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # 引数が逆で、名前も計算内容と合わない\\n    def calc_discount(price, rate):\\n        return price * (1 - rate)\\n    \\n    result = calc_discount(100, value)\\n    return {'final': result}\",\n      \"cases\": [0.1, 0.5, 1.0, 0.0, 2.0, -0.1, 0.99, 0.01]\n    },\n    {\n      \"id\": 29,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # 複雑な式をそのまま使っている\\n    if (value * 1.1 + 50) > 1000:\\n        return 'expensive'\\n    else:\\n        return 'cheap'\",\n      \"cases\": [8500, 9000, 10000, 0, -100, 5000, 9090.9, 9091]\n    },\n    {\n      \"id\": 30,\n      \"language\": \"python\",\n      \"source\": \"class Order:\\n    def __init__(self, amount, address):\\n        self.amount = amount\\n        self.address = address\\n        \\n    def get_total(self):\\n        return self.amount * 1.1\\n        \\n    def get_shipping_info(self):\\n        return f\\\"Ship to {self.address}\\\"\\n\\ndef run(value):\\n    # valueは {'amount': 100, 'address': 'Tokyo'} のような辞書\\n    if not isinstance(value, dict):\\n        return None\\n    order = Order(value.get('amount', 0), value.get('address', ''))\\n    return {\\n        'total': order.get_total(),\\n        'shipping': order.get_shipping_info()\\n    }\",\n      \"cases\": [\\n        {'amount': 100, 'address': 'Tokyo'},\\n        {'amount': 0, 'address': ''},\\n        {'amount': -50, 'address': 'Osaka'},\\n        {'amount': 1000, 'address': 'Kyoto'},\\n        'invalid',\\n        None,\\n        {},\\n        {'amount': 9999, 'address': 'Sapporo'}\\n      ]\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 15172188250,
+  "load_duration": 947708,
+  "prompt_eval_count": 981,
+  "prompt_eval_cached_count": 465,
+  "prompt_eval_duration": 1193138000,
+  "eval_count": 951,
+  "eval_duration": 13975962541
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:04:45.93391Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"findings\": [\n    {\n      \"id\": 16,\n      \"evidence\": \"if value == 'A':\\n    return 'alpha'\\nelif value == 'B':\\n    return 'beta'\\n...（以下、Zまで同様のelifチェーン）\",\n      \"technique_id\": 60\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 2408218333,
+  "load_duration": 1900833,
+  "prompt_eval_count": 3162,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 1018031000,
+  "eval_count": 85,
+  "eval_duration": 1379062333
+}

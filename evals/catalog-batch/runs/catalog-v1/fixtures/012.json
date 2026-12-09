@@ -1,0 +1,15 @@
+{
+  "id": 12,
+  "language": "python",
+  "source": "# Global variable smell\ncounter = 0\n\ndef run(value):\n    global counter\n    if isinstance(value, str):\n        counter += len(value)\n        return {'count': counter, 'val': value}\n    else:\n        counter -= 1\n        return {'count': counter, 'val': None}",
+  "cases": [
+    "abc",
+    "x",
+    "",
+    123,
+    null,
+    true,
+    false,
+    []
+  ]
+}

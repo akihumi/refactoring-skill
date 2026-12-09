@@ -1,0 +1,16 @@
+{
+  "id": 64,
+  "language": "python",
+  "source": "def run(value):\n    if not (value > 0 and value < 100):\n        return \"out of range\"\n    return \"in range\"\n",
+  "cases": [
+    50,
+    0,
+    100,
+    -1,
+    101,
+    25,
+    75,
+    99
+  ],
+  "cases_parser": "json"
+}

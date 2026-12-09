@@ -1,0 +1,27 @@
+{
+  "id": 16,
+  "language": "python",
+  "source": "def run(value):\n    if value == 'A':\n        return 'alpha'\n    elif value == 'B':\n        return 'beta'\n    elif value == 'C':\n        return 'gamma'\n    elif value == 'D':\n        return 'delta'\n    elif value == 'E':\n        return 'epsilon'\n    elif value == 'F':\n        return 'zeta'\n    elif value == 'G':\n        return 'eta'\n    elif value == 'H':\n        return 'theta'\n    elif value == 'I':\n        return 'iota'\n    elif value == 'J':\n        return 'kappa'\n    elif value == 'K':\n        return 'lambda'\n    elif value == 'L':\n        return 'mu'\n    elif value == 'M':\n        return 'nu'\n    elif value == 'N':\n        return 'xi'\n    elif value == 'O':\n        return 'omicron'\n    elif value == 'P':\n        return 'pi'\n    elif value == 'Q':\n        return 'rho'\n    elif value == 'R':\n        return 'sigma'\n    elif value == 'S':\n        return 'tau'\n    elif value == 'T':\n        return 'upsilon'\n    elif value == 'U':\n        return 'phi'\n    elif value == 'V':\n        return 'chi'\n    elif value == 'W':\n        return 'psi'\n    elif value == 'X':\n        return 'omega'\n    else:\n        return 'unknown'",
+  "cases": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+  ]
+}

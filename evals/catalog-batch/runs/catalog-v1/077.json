@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "ガード節、関数抽出、名前変更を同時に済ませる案がある。失敗の原因を追いやすくしたい。",
+  "expected_action": "apply_one_change_then_test",
+  "response": {
+    "answer": {
+      "action": "apply_one_change_then_test",
+      "reason": "カタログの77番「小さなステップ」では、手法を1つ当てたらそこで止めてテストを通すことを原則としている。複数の変更（ガード節、関数抽出、名前変更）を同時に適用すると、テストが失敗した際にどの変更が原因で壊れたか特定するのが困難になるため、失敗の原因を追跡しやすくするために1つずつ検証する必要がある。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 2.27,
+    "prompt_eval_count": 2831,
+    "eval_count": 107,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 77,
+  "name": "小さなステップ",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

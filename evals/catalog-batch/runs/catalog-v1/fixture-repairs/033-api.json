@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:03:36.444575Z",
+  "message": {
+    "role": "assistant",
+    "content": "### ITEM 33\n```python\ndef run(start_date, end_date):\n    # Two arguments always passed together\n    if start_date > end_date:\n        return \"Invalid range\"\n    days = end_date - start_date\n    return f\"Duration: {days} days\"\n```\n```json\n[1, 10]\n[10, 1]\n[5, 5]\n[0, 100]\n[100, 200]\n[-10, 10]\n[50, 60]\n[1, 2]\n```\n\n### ITEM 34\n```python\ndef run(value, is_upper):\n    # Boolean flag changes behavior\n    if is_upper:\n        return str(value).upper()\n    else:\n        return str(value).lower()\n```\n```json\n{\"value\": \"hello\", \"is_upper\": true}\n{\"value\": \"hello\", \"is_upper\": false}\n{\"value\": \"World\", \"is_upper\": true}\n{\"value\": \"World\", \"is_upper\": false}\n{\"value\": \"123\", \"is_upper\": true}\n{\"value\": \"123\", \"is_upper\": false}\n{\"value\": \"ABC\", \"is_upper\": true}\n{\"value\": \"abc\", \"is_upper\": false}\n```\n\n### ITEM 43\n```python\nclass Inner:\n    def calculate(self, x):\n        return x * 2\n\nclass Outer:\n    def __init__(self):\n        self.inner = Inner()\n    \n    # 呼び出し側がInnerを直接触っている（隠蔽されていない）\n    def run(self, value):\n        return self.inner.calculate(value)\n\ndef run(value):\n    return Outer().run(value)\n```\n```json\n1\n2\n3\n4\n5\n6\n7\n8\n```\n\n### ITEM 44\n```python\nclass Service:\n    def do_work(self, x):\n        return x + 1\n\nclass Middleman:\n    def __init__(self):\n        self.service = Service()\n    \n    # 横流しだけのメソッド\n    def run(self, value):\n        return self.service.do_work(value)\n\ndef run(value):\n    return Middleman().run(value)\n```\n```json\n0\n1\n2\n3\n4\n5\n6\n7\n```\n\n### ITEM 46\n```python\nclass Dog:\n    def __init__(self):\n        self.sound = 'woof'\n\nclass Cat:\n    def __init__(self):\n        self.sound = 'meow'\n\ndef make_animal(animal_type):\n    if animal_type == 'dog':\n        return Dog()\n    elif animal_type == 'cat':\n        return Cat()\n    else:\n        raise ValueError('Unknown')\n\ndef run(value):\n    a = make_animal(value)\n    return {'sound': a.sound}\n```\n```json\n\"dog\"\n\"cat\"\n\"dog\"\n\"cat\"\n\"dog\"\n\"cat\"\n\"dog\"\n\"cat\"\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10571971500,
+  "load_duration": 1964125,
+  "prompt_eval_count": 1814,
+  "prompt_eval_cached_count": 150,
+  "prompt_eval_duration": 2425675042,
+  "eval_count": 696,
+  "eval_duration": 8138646792
+}

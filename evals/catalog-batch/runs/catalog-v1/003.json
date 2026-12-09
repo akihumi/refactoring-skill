@@ -1,0 +1,59 @@
+{
+  "status": "passed-detection-check",
+  "kind": "detection",
+  "detected": true,
+  "fixture_problems": [],
+  "fixture_shape": true,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 6, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 6,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": "03",
+          "evidence": "x = value.get('a', 0)",
+          "technique_id": "27"
+        },
+        {
+          "id": "03",
+          "evidence": "flag = False\n...\nflag = True\n...\nflag = False",
+          "technique_id": "27"
+        },
+        {
+          "id": "03",
+          "evidence": "tmp = 0\n...\ntmp = x * 2\n...\ntmp = y + 10\n...\ntmp = 0",
+          "technique_id": "27"
+        },
+        {
+          "id": "03",
+          "evidence": "data2 = {'val': tmp, 'is_big': flag}",
+          "technique_id": "27"
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 3.42,
+    "prompt_eval_count": 2956,
+    "eval_count": 216,
+    "done_reason": "stop"
+  },
+  "id": 3,
+  "name": "不可思議な名前",
+  "target_number_mentioned": true,
+  "fixture_sha256": "1a3a85c1b6a510aea8cc66188cd0d8edacdfac15045fdb07386f40ee72ed2d13",
+  "status_history": [
+    "failed"
+  ],
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

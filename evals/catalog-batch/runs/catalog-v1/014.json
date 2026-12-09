@@ -1,0 +1,41 @@
+{
+  "status": "unverified",
+  "kind": "detection",
+  "detected": true,
+  "fixture_problems": [],
+  "fixture_shape": false,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": 14,
+          "evidence": "if isinstance(value, list) and len(value) == 2:\n        start = value[0]\n        end = value[1]",
+          "technique_id": 33
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.62,
+    "prompt_eval_count": 2909,
+    "eval_count": 75,
+    "done_reason": "stop"
+  },
+  "id": 14,
+  "name": "データの群れ",
+  "target_number_mentioned": true,
+  "fixture_sha256": "895addaac8bceb9260e08fca6ad336cb3dc439c46542b9f8efaf5075ca199fde",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

@@ -1,0 +1,15 @@
+{
+  "baseline_gates": [
+    false,
+    false,
+    true,
+    false
+  ],
+  "rejected_candidate_gates": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "assertions_passed": true
+}

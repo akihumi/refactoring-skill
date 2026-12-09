@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "ネスト7段の入力検査があり、早期returnで本筋を浅くできる。",
+  "expected_action": "reduce_nesting",
+  "response": {
+    "answer": {
+      "action": "reduce_nesting",
+      "reason": "ユーザーは「ネスト7段の入力検査」があり「早期returnで本筋を浅くできる」と具体的に指示している。これはカタログの臭い04（深いネスト）に対する手法51（ガード節）および26（関数の抽出）に該当するリファクタリング作業である。選択肢の中で、この具体的なコード改善を行うのは \"reduce_nesting\" である。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 2.19,
+    "prompt_eval_count": 2820,
+    "eval_count": 109,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 89,
+  "name": "認知的複雑度",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

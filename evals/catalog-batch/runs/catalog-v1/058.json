@@ -1,0 +1,50 @@
+{
+  "status": "unverified",
+  "kind": "transformation",
+  "fixture_problems": [
+    "At least eight distinct direct run(value) inputs are required"
+  ],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": false,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 2, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 2,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 2, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 2,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(items):\n    for item in items:\n        if item == 'target':\n            return True\n    return False\n",
+      "report": "```python\ndef run(items):\n    for item in items:\n        if item == 'target':\n            return True\n    return False\n```\n\n**根拠:**\n元のコードでは `found` という制御フラグを用いてループの終了を管理していたが、これは項目58「制御フラグの削除」の対象である。`break` でループを抜ける代わりに、条件が満たされた時点で直接 `return True` を行うことで、フラグ変数とその代入処理を排除した。これによりコードが簡潔になり、意図（対象が見つかったら即座に成功を返す）が明確になった。残りの部分（見つからない場合の `False` 返却）は元のロジックと同等である。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 3.08,
+    "prompt_eval_count": 2875,
+    "eval_count": 160,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 58,
+  "name": "制御フラグの削除",
+  "fixture_sha256": "d721c1b1deb90778d1aeefe4d32925fcad34bf0b261f181016600f6dc1e1a953",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

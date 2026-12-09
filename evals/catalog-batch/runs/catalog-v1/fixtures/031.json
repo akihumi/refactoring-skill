@@ -1,0 +1,15 @@
+{
+  "id": 31,
+  "language": "python",
+  "source": "def run(value):\n    # Inline a function that is as short as its name and adds no clarity\n    def get_double(x):\n        return x * 2\n    \n    result = get_double(value)\n    if result > 10:\n        return result - 5\n    else:\n        return result + 5",
+  "cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:09:20.980265Z",
+  "message": {
+    "role": "assistant",
+    "content": "```python\ndef run(value):\n    assert isinstance(value, (int, float)), \"Value must be a number\"\n    if value < 0:\n        raise ValueError(\"Negative not allowed\")\n    return value * 2\n\ndef main(n):\n    return run(n)\n```\n\n### 根拠\n項目57「アサーションの導入」を適用しました。\n`run`関数は負の数以外を受け付けることを前提としていますが、呼び出し元（`main`経由）から渡される値が数値型であることを明示的なチェックとしてアサーションで保証しています。これにより、意図しない型（例：文字列やNone）が渡された際に、ロジックの誤動作よりも早期に開発者の注意を引くことができます。"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3015066459,
+  "load_duration": 869084,
+  "prompt_eval_count": 2881,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 516537791,
+  "eval_count": 164,
+  "eval_duration": 2494285625
+}

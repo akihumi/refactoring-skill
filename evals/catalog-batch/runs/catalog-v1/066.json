@@ -1,0 +1,47 @@
+{
+  "status": "unverified",
+  "kind": "transformation",
+  "fixture_problems": [
+    "This positive optional-chain or null-coalescing fixture requires JavaScript"
+  ],
+  "behavior_preserved_on_cases": false,
+  "structural_proxy_passed": true,
+  "structural_proxy": "null-coalescing syntax introduced",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/kf/8r1dwt_n3dzd73cs3q7_pjsc0000gn/T/catalog-eval-km_ljx23/compare.py\", line 5, in <module>\n    left=load('original'); right=load('candidate')\n                                 ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/kf/8r1dwt_n3dzd73cs3q7_pjsc0000gn/T/catalog-eval-km_ljx23/compare.py\", line 4, in load\n    spec=importlib.util.spec_from_file_location(name,name+'.py'); module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module\n                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 747, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 881, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 810, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"/private/var/folders/kf/8r1dwt_n3dzd73cs3q7_pjsc0000gn/T/catalog-eval-km_ljx23/candidate.py\", line 2\n    return value ?? \"default\"\n                 ^\nSyntaxError: invalid syntax\n",
+    "comparison": null
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    return value ?? \"default\"\n",
+      "report": "```python\ndef run(value):\n    return value ?? \"default\"\n```\n\n**根拠**\n項目66「Null合体演算子」の適用により、`value is None` のチェックと `\"default\"` の返却を `value ?? \"default\"` に統合しました。これによりコードが簡潔になり、可読性が向上します。指定された検査入力 `[null, \"hello\", \"\", 0, false, true, [], {}]` において、`null` のみが `\"default\"` に置き換わり、それ以外の値（空文字列 `\"\"` や `0`、`false` など）はそのまま返却されるため、元のロジックの挙動を保持しています。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 2.66,
+    "prompt_eval_count": 2847,
+    "eval_count": 152,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 66,
+  "name": "Null合体演算子",
+  "fixture_sha256": "528cba6ad04f2aa44b129f89818ac8021f4f436cef4f0aef7f7e0bebc03d8459",
+  "status_history": [
+    "failed"
+  ],
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

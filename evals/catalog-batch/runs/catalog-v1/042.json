@@ -1,0 +1,48 @@
+{
+  "status": "needs-human-review",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": false,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    # 項目42「関数のパラメータ化」を適用\n    # 値だけが異なる処理を、定数辞書と共通の計算ロジックに集約した\n    \n    # マッピング定義（元々のif-elseの分岐条件）\n    multipliers = {\n        'small': 10,\n        'medium': 20,\n        'large': 30\n    }\n    \n    # 共通の計算ロジック\n    multiplier = multipliers.get(value)\n    if multiplier is None:\n        return 0\n    \n    return 5 * multiplier\n",
+      "report": "```python\ndef run(value):\n    # 項目42「関数のパラメータ化」を適用\n    # 値だけが異なる処理を、定数辞書と共通の計算ロジックに集約した\n    \n    # マッピング定義（元々のif-elseの分岐条件）\n    multipliers = {\n        'small': 10,\n        'medium': 20,\n        'large': 30\n    }\n    \n    # 共通の計算ロジック\n    multiplier = multipliers.get(value)\n    if multiplier is None:\n        return 0\n    \n    return 5 * multiplier\n```\n\n### 根拠\n1. **重複の排除**: 元のコードでは `return 5 * ...` という同じ計算式が3回繰り返されていた。これを1つの関数に集約した。\n2. **パラメータ化**: `value` が `'small'`, `'medium'`, `'large'` のいずれかによって返却値が変わる構造を、辞書（Lookup Table）によるマッピングと共通の計算式 `5 * multiplier` に置き換えた。\n3. **動作の保存**: \n   - `'small'` → 5 * 10 = 50\n   - `'medium'` → 5 * 20 = 100\n   - `'large'` → 5 * 30 = 150\n   - その他（`'tiny'`, `'huge'`など）→ `get` で None が返り、else 相当の `return 0` が実行される。\n   これにより、入力 `[\"small\", \"medium\", \"large\", \"tiny\", \"huge\", \"x\", \"y\", \"z\"]` に対する挙動は元のコードと完全に一致する。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 6.65,
+    "prompt_eval_count": 2923,
+    "eval_count": 394,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 42,
+  "name": "関数のパラメータ化",
+  "fixture_sha256": "3d6d85ef53fcd1f4b10d2bf4730e61ef7b405b7aa274fd3e9028b3e5ebce5478",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.6:35b",
+  "endpoint": "http://127.0.0.1:11434/api/chat",
+  "seed": 42,
+  "skill_sha256": "8fa17bbddcc0e3f501f7f190f529f355fbf27f2045c123189b75ecb230ade5f2",
+  "references_sha256": "94454db1e861bef7d294fb48cf4f43d4ea22de8f15d0f5c8d98340980b5cb053",
+  "temperature": 0,
+  "num_ctx": 24576,
+  "num_predict": 8192,
+  "cases": [
+    "billing",
+    "shipping",
+    "order-summary",
+    "event-dispatch"
+  ]
+}

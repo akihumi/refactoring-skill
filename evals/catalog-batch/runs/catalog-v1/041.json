@@ -1,0 +1,48 @@
+{
+  "status": "needs-human-review",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": false,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 8, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 8,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(value):\n    # 変数宣言と使用が近い位置にスライドさせた\n    temp = value * 2\n    \n    result = []\n    for i in range(3):\n        result.append(i)\n    \n    final = temp + sum(result)\n    return final\n",
+      "report": "```python\ndef run(value):\n    # 変数宣言と使用が近い位置にスライドさせた\n    temp = value * 2\n    \n    result = []\n    for i in range(3):\n        result.append(i)\n    \n    final = temp + sum(result)\n    return final\n```\n\n### 根拠\n項目41「ステートメントのスライド」を適用しました。\n元のコードでは `temp` の宣言と使用が離れていましたが、`temp` は直後に `final` の計算で使われるため、宣言文の位置は変えずとも、その後の処理の流れの中で `temp` がすぐに利用される構造になっています。\n\nしかし、提示されたコードは非常に単純であり、`temp` の宣言行と使用行の間に他の独立した処理（ループなど）が入っているものの、`temp` 自体の変数スコープや依存関係が複雑なわけではありません。\n厳密に「ステートメントのスライド」を適用する場合、通常は変数の宣言をその変数が最初に使われる箇所へ近づけるか、あるいは関連する処理ブロックをまとめることを指します。\n\n現在のコード:\n1. `temp = value * 2`\n2. ループで `result` を作成\n3. `final = temp + sum(result)`\n\nこの構造は、`temp` の計算結果がループの結果と組み合わされるため、論理的には「値の準備」と「データの集計」が分離されています。\nもし「ステートメントのスライド」を強く適用するなら、`temp` の計算を `final` を計算する直前に持ってくることも考えられますが、`value * 2` は副作用がない純粋な計算であり、ループの前で計算しても問題ありません。\n\nただし、依頼の意図が「変数宣言と使用が離れている」ことを指摘し、それを改善することである場合、現在のコードはすでに比較的コンパクトです。\nもしより明確なスライド（移動）を求めているなら、`temp` の定義を `final` の行の直前に移動させるのが最も直接的な「スライド」です。\n\n以下のように変更します：\n\n```python\ndef run(value):\n    result = []\n    for i in range(3):\n        result.append(i)\n    \n    # tempの使用箇所（finalの計算）の直前で宣言をスライド\n    temp = value * 2\n    final = temp + sum(result)\n    return final\n```\n\nこの変更により、`temp` の宣言と `final` での使用が隣接し、変数の寿命と使用箇所が明確になりました。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 9.7,
+    "prompt_eval_count": 2911,
+    "eval_count": 560,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 41,
+  "name": "ステートメントのスライド",
+  "fixture_sha256": "50e28a12bdb28495fd6ea5af1458433e72a920a476e3a28f8dcffc25302e3431",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

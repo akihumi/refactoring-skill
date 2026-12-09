@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:04:39.92004Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"findings\": [\n    {\n      \"id\": 13,\n      \"evidence\": \"def calculate_total(user, order): ... total = order.amount * 0.9\",\n      \"technique_id\": 36\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1744387917,
+  "load_duration": 887875,
+  "prompt_eval_count": 3011,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 875615751,
+  "eval_count": 63,
+  "eval_duration": 865187875
+}

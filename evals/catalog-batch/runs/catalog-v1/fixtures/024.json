@@ -1,0 +1,16 @@
+{
+  "id": 24,
+  "language": "python",
+  "source": "class BaseLogger:\n    def log(self, msg):\n        raise NotImplementedError\n\nclass SilentLogger(BaseLogger):\n    def log(self, msg):\n        pass\n\ndef run(value):\n    logger = SilentLogger()\n    if value == 'test':\n        logger.log('ignored')\n        return True\n    return False\n",
+  "cases": [
+    "test",
+    "other",
+    "debug",
+    "info",
+    "warn",
+    "error",
+    "fatal",
+    "trace"
+  ],
+  "cases_parser": "json"
+}

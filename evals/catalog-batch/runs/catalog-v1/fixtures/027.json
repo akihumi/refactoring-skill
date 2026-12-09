@@ -1,0 +1,15 @@
+{
+  "id": 27,
+  "language": "python",
+  "source": "def run(value):\n    tmp = value * 1.1\n    if tmp > 1000:\n        return {'status': 'high', 'val': tmp}\n    else:\n        return {'status': 'low', 'val': tmp}",
+  "cases": [
+    500,
+    909,
+    909.09,
+    910,
+    1000,
+    2000,
+    -100,
+    0
+  ]
+}

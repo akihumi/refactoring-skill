@@ -1,0 +1,15 @@
+{
+  "id": 45,
+  "language": "python",
+  "source": "class EmptyWrapper:\n    def __init__(self, val):\n        self.val = val\n    \n    def get(self):\n        return self.val\n\ndef run(value):\n    # クラスがほとんど空で、インライン化すべき例\n    wrapper = EmptyWrapper(value)\n    return wrapper.get() * 2",
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

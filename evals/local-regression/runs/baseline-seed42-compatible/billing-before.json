@@ -1,0 +1,30 @@
+{
+  "behavior": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 3000, \"mismatches\": 0, \"signature_equal\": true, \"examples\": []}\n",
+    "stderr": ""
+  },
+  "tests": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "test_christmas_discount (test_generated.TestCalcInvoice.test_christmas_discount) ... ok\ntest_coupon_amount (test_generated.TestCalcInvoice.test_coupon_amount) ... ok\ntest_coupon_exception_silently_ignored (test_generated.TestCalcInvoice.test_coupon_exception_silently_ignored) ... ok\ntest_coupon_invalid_silently_ignored (test_generated.TestCalcInvoice.test_coupon_invalid_silently_ignored) ... ok\ntest_coupon_rate (test_generated.TestCalcInvoice.test_coupon_rate) ... ok\ntest_digital_item_basic (test_generated.TestCalcInvoice.test_digital_item_basic) ... ok\ntest_empty_items_list_returns_none (test_generated.TestCalcInvoice.test_empty_items_list_returns_none) ... ok\ntest_empty_order_returns_none (test_generated.TestCalcInvoice.test_empty_order_returns_none) ... ok\ntest_free_shipping_over_5000 (test_generated.TestCalcInvoice.test_free_shipping_over_5000) ... ok\ntest_gift_item_basic (test_generated.TestCalcInvoice.test_gift_item_basic) ... ok\ntest_gift_item_bulk_discount (test_generated.TestCalcInvoice.test_gift_item_bulk_discount) ... FAIL\ntest_lines_content (test_generated.TestCalcInvoice.test_lines_content) ... ok\ntest_member_gold_discount (test_generated.TestCalcInvoice.test_member_gold_discount) ... ok\ntest_member_silver_discount (test_generated.TestCalcInvoice.test_member_silver_discount) ... ok\ntest_member_staff_discount (test_generated.TestCalcInvoice.test_member_staff_discount) ... ok\ntest_normal_item_basic (test_generated.TestCalcInvoice.test_normal_item_basic) ... ok\ntest_normal_item_bulk_discount (test_generated.TestCalcInvoice.test_normal_item_bulk_discount) ... FAIL\ntest_order_without_items_returns_none (test_generated.TestCalcInvoice.test_order_without_items_returns_none) ... ok\ntest_shipping_hokkaido (test_generated.TestCalcInvoice.test_shipping_hokkaido) ... ok\ntest_shipping_okinawa (test_generated.TestCalcInvoice.test_shipping_okinawa) ... ok\n\n======================================================================\nFAIL: test_gift_item_bulk_discount (test_generated.TestCalcInvoice.test_gift_item_bulk_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/kf/8r1dwt_n3dzd73cs3q7_pjsc0000gn/T/refactoring-eval-_errlc1j/test_generated.py\", line 52, in test_gift_item_bulk_discount\n    self.assertEqual(result[\"shipping\"], 800)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 800\n\n======================================================================\nFAIL: test_normal_item_bulk_discount (test_generated.TestCalcInvoice.test_normal_item_bulk_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/kf/8r1dwt_n3dzd73cs3q7_pjsc0000gn/T/refactoring-eval-_errlc1j/test_generated.py\", line 32, in test_normal_item_bulk_discount\n    self.assertEqual(result[\"shipping\"], 800)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 800\n\n----------------------------------------------------------------------\nRan 20 tests in 0.001s\n\nFAILED (failures=2)\n"
+  },
+  "comparison": {
+    "cases": 3000,
+    "mismatches": 0,
+    "signature_equal": true,
+    "examples": []
+  },
+  "original_metrics": {
+    "lines": 61,
+    "max_control_depth": 7,
+    "branch_nodes": 20,
+    "functions": 1
+  },
+  "candidate_metrics": {
+    "lines": 61,
+    "max_control_depth": 7,
+    "branch_nodes": 20,
+    "functions": 1
+  }
+}

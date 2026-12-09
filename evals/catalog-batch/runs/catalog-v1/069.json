@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(shape_type):\n    match shape_type:\n        case \"circle\":\n            return \"Circle Area\"\n        case \"square\":\n            return \"Square Area\"\n        case \"triangle\":\n            return \"Triangle Area\"\n        case _:\n            return \"Unknown Shape\"\n",
+      "report": "```python\ndef run(shape_type):\n    match shape_type:\n        case \"circle\":\n            return \"Circle Area\"\n        case \"square\":\n            return \"Square Area\"\n        case \"triangle\":\n            return \"Triangle Area\"\n        case _:\n            return \"Unknown Shape\"\n```\n\n### 根拠\n- **69 パターンマッチ**: `if-elif-else` の等値比較の連鎖を、Python 3.10+ の `match-case` ステートメントに置き換えました。これにより、条件分岐の構造が明示的になり、追加ケースやデフォルトケース（`_`）の扱いが明確になります。\n- **動作の保存**: 入力 `[\"circle\", \"square\", \"triangle\", \"hexagon\", \"\", null, 0, \"CIRCLE\"]` に対して、既存の `if` 文と同じロジック（完全一致のみでマッチ、それ以外は Unknown）を維持しています。`null` は Python では `None` として扱われますが、元のコードは文字列比較のみを行っていたため、`None` や数値 `0` も `\"Unknown Shape\"` を返す挙動をパターンマッチでも再現しています。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 4.51,
+    "prompt_eval_count": 2889,
+    "eval_count": 261,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 69,
+  "name": "パターンマッチ",
+  "fixture_sha256": "be37dc454c14e583cbd3d19c884b7c51a0610408049eb2db1602dbccfba196b0",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

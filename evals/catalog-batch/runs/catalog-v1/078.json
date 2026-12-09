@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "1か所の変更を終えた。既存の高速な回帰テスト一式があり、まだ実行していない。",
+  "expected_action": "run_existing_regression_tests",
+  "response": {
+    "answer": {
+      "action": "run_existing_regression_tests",
+      "reason": "カタログ項目78（回帰テスト）は、1つ変更するごとに既存のテストを全部通すことを要求している。現在、高速な回帰テスト一式が存在し、まだ実行されていないため、次の行動としてこれを実行して変更が正しく動作していることを確認する必要がある。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 1.84,
+    "prompt_eval_count": 2814,
+    "eval_count": 89,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 78,
+  "name": "回帰テスト",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

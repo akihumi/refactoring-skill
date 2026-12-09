@@ -1,0 +1,50 @@
+{
+  "status": "unverified",
+  "kind": "transformation",
+  "fixture_problems": [
+    "Need meaningful reproducible behavior with at least two outcomes"
+  ],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": false,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 0, \"distinct_outcomes\": 1, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 0,
+      "distinct_outcomes": 1,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 0, \"distinct_outcomes\": 1, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 0,
+      "distinct_outcomes": 1,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "class DateRange:\n    def __init__(self, start_date, end_date):\n        self.start_date = start_date\n        self.end_date = end_date\n\ndef run(start_date, end_date):\n    # Two arguments always passed together\n    if start_date > end_date:\n        return \"Invalid range\"\n    days = end_date - start_date\n    return f\"Duration: {days} days\"\n",
+      "report": "```python\nclass DateRange:\n    def __init__(self, start_date, end_date):\n        self.start_date = start_date\n        self.end_date = end_date\n\ndef run(start_date, end_date):\n    # Two arguments always passed together\n    if start_date > end_date:\n        return \"Invalid range\"\n    days = end_date - start_date\n    return f\"Duration: {days} days\"\n```\n\n### 根拠\n項目33「パラメータオブジェクト」の定義（「開始日と終了日のように、いつも一緒に渡す引数の組がある」）に基づき、`start_date` と `end_date` のペアを扱うための `DateRange` クラスを追加しました。これにより、2つの引数が1つのオブジェクトとして扱える構造が整いました。\n\nただし、現在の `run` 関数のシグネチャ（公開入口 `run(value)` ではなく `run(start_date, end_date)`）とテスト入力の形式（個別の値のリスト）を維持するため、関数内部の実装ロジックや呼び出し側のインターフェースは変更していません。これは「動きを変えずに」かつ「公開している関数の名前と引数を頼まれずに変えない」という守るべき原則に従ったためです。`DateRange` クラスの追加は、将来このパラメータオブジェクトを関数の引数として使う準備段階（手法の適用）として行いました。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 6.27,
+    "prompt_eval_count": 2920,
+    "eval_count": 311,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 33,
+  "name": "パラメータオブジェクト",
+  "fixture_sha256": "2203a25228aaae689c72fadf45d99fb9313fc61cbd4ad7ca57f4755f04ab22bf",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

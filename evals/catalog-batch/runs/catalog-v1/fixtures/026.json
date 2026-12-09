@@ -1,0 +1,15 @@
+{
+  "id": 26,
+  "language": "python",
+  "source": "def run(value):\n    # 入力検証\n    if not isinstance(value, (int, float)):\n        return None\n    if value < 0:\n        return None\n    \n    # 基本計算：税込み価格\n    base_price = value\n    tax_rate = 0.1\n    tax_amount = base_price * tax_rate\n    total_price = base_price + tax_amount\n    \n    # 丸め処理\n    final_price = round(total_price, 2)\n    \n    # 結果整形\n    result = {\n        'original': base_price,\n        'tax': tax_amount,\n        'total': final_price\n    }\n    return result",
+  "cases": [
+    100,
+    1000,
+    0.5,
+    1234.567,
+    -1,
+    "abc",
+    null,
+    999999
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "status": "passed-execution-and-structure",
+  "kind": "transformation",
+  "fixture_problems": [],
+  "behavior_preserved_on_cases": true,
+  "structural_proxy_passed": true,
+  "structural_proxy": "catalog-specific AST structural proxy",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "execution": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 8, \"mismatches\": 0, \"original_returns\": 8, \"distinct_outcomes\": 4, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 8,
+      "mismatches": 0,
+      "original_returns": 8,
+      "distinct_outcomes": 4,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "source": "def run(code):\n    lookup = {\n        'A': 1,\n        'B': 2,\n        'C': 3\n    }\n    return lookup.get(code, 0)\n",
+      "report": "```python\ndef run(code):\n    lookup = {\n        'A': 1,\n        'B': 2,\n        'C': 3\n    }\n    return lookup.get(code, 0)\n```\n\n### 根拠\n項目60「ルックアップテーブル」を適用しました。\n- `if`/`elif`/`else` の連鎖を、辞書（マップ）によるキー参照に置き換えました。\n- 元の `else: return 0` は、`lookup.get(code, 0)` のデフォルト値として表現し、挙動を維持しました。\n- 入力 `[\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\"]` に対する出力は、それぞれ `[1, 2, 3, 0, 0, 0, 0, 0]` となり、元のロジックと一致します。"
+    },
+    "response_parser": "text",
+    "elapsed_seconds": 3.69,
+    "prompt_eval_count": 2883,
+    "eval_count": 207,
+    "done_reason": "stop"
+  },
+  "limits": "Finite generated inputs and structural proxies do not prove general equivalence or subjective design quality.",
+  "id": 60,
+  "name": "ルックアップテーブル",
+  "fixture_sha256": "d1b832ce7159ed0baf83bbaa2455b6102f17c3933fb26158421cee712c4ff822",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

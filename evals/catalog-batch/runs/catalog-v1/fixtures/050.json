@@ -1,0 +1,16 @@
+{
+  "id": 50,
+  "language": "python",
+  "source": "class Base:\n    def do(self):\n        return 'base'\n\nclass Child(Base):\n    def do(self):\n        return 'child'\n\ndef run(value):\n    if value == 'child':\n        return Child().do()\n    else:\n        return Base().do()\n",
+  "cases": [
+    "child",
+    "base",
+    "child",
+    "base",
+    "child",
+    "base",
+    "child",
+    "base"
+  ],
+  "cases_parser": "json"
+}

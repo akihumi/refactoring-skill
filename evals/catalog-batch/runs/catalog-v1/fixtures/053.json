@@ -1,0 +1,39 @@
+{
+  "id": 53,
+  "language": "python",
+  "source": "def run(value):\n    # Separate ifs with same result\n    x = value.get('x')\n    y = value.get('y')\n    \n    if x == 0:\n        return {'result': 'zero_x'}\n    \n    if y == 0:\n        return {'result': 'zero_y'}\n    \n    # Combined logic would be: if x==0 or y==0\n    return {'result': 'both_non_zero', 'sum': x + y}",
+  "cases": [
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 5,
+      "y": 0
+    },
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "y": 1
+    },
+    {
+      "x": -1,
+      "y": 2
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 0,
+      "y": -5
+    },
+    {
+      "x": 5,
+      "y": 5
+    }
+  ]
+}

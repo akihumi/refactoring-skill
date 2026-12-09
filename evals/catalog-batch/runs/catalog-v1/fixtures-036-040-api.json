@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:02:04.443676Z",
+  "message": {
+    "role": "assistant",
+    "content": "### ITEM 36\n```python\nclass DataProcessor:\n    def __init__(self):\n        self.data = []\n\n    def add_item(self, item):\n        self.data.append(item)\n\n    def get_total(self):\n        total = 0\n        for item in self.data:\n            if isinstance(item, (int, float)):\n                total += item\n        return total\n\ndef calculate_sum(processor):\n    return processor.get_total()\n\ndef run(value):\n    p = DataProcessor()\n    if isinstance(value, list):\n        for v in value:\n            p.add_item(v)\n    else:\n        p.add_item(value)\n    return calculate_sum(p)\n```\n```json\n[10, [1, 2, 3], \"invalid\", [], [10.5, -5.5], 0, [100], \"string\"]\n```\n\n### ITEM 37\n```python\ndef run(value):\n    raw = str(value)\n    parts = raw.split(',')\n    numbers = []\n    for p in parts:\n        try:\n            numbers.append(float(p.strip()))\n        except ValueError:\n            pass\n    \n    total = 0\n    for n in numbers:\n        if n > 0:\n            total += n * 2\n            \n    result_str = str(total)\n    return result_str\n```\n```json\n[\"1,2,3\", \"a,b,c\", \"10,-5,20\", \"\", \"100\", [1, 2], \"1.5, 2.5\", \"0\"]\n```\n\n### ITEM 38\n```python\ndef calc_a(x):\n    return x * 2\n\ndef calc_b(x):\n    return x + 10\n\ndef calc_c(x):\n    return x - 5\n\ndef calc_d(x):\n    return x / 2.0\n\ndef calc_e(x):\n    return x ** 2\n\ndef calc_f(x):\n    return abs(x)\n\ndef run(value):\n    if not isinstance(value, (int, float)):\n        return 0\n    return calc_a(value) + calc_b(value) + calc_c(value) + calc_d(value) + calc_e(value) + calc_f(value)\n```\n```json\n[10, -5, 0, 1.5, 100, \"str\", [], [1, 2], None, True]\n```\n\n### ITEM 39\n```python\ndef run(value):\n    if isinstance(value, list):\n        length = len(value)\n        if length > 0:\n            return value[0] + length\n        else:\n            return 0\n    elif isinstance(value, str):\n        length = len(value)\n        if length > 0:\n            return value[0] + length\n        else:\n            return 0\n    else:\n        return 0\n```\n```json\n[\"abc\", [1, 2], 123, \"\", [], \"a\", None, 0.5]\n```\n\n### ITEM 40\n```python\ndef run(value):\n    if not isinstance(value, list):\n        return []\n    seen = set()\n    unique = []\n    for item in value:\n        if item not in seen:\n            seen.add(item)\n            unique.append(item)\n    return unique\n```\n```json\n[[1, 2, 1], [1, 1, 1], [], [\"a\", \"b\", \"a\"], [1, \"1\", 1], None, \"str\", [True, False, True]]\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11632188792,
+  "load_duration": 2315292,
+  "prompt_eval_count": 1031,
+  "prompt_eval_cached_count": 2,
+  "prompt_eval_duration": 1453022584,
+  "eval_count": 803,
+  "eval_duration": 10170900875
+}

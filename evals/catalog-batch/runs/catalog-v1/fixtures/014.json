@@ -1,0 +1,29 @@
+{
+  "id": 14,
+  "language": "python",
+  "source": "def run(value):\n    # Data clumps: start and end dates always appear together\n    if isinstance(value, list) and len(value) == 2:\n        start = value[0]\n        end = value[1]\n        if isinstance(start, str) and isinstance(end, str):\n            return {'start': start, 'end': end, 'diff': len(end) - len(start)}\n    return {'start': None, 'end': None, 'diff': 0}",
+  "cases": [
+    [
+      "2023-01",
+      "2023-12"
+    ],
+    [
+      "A",
+      "B"
+    ],
+    [
+      "X",
+      "Y"
+    ],
+    [],
+    [
+      1,
+      2
+    ],
+    null,
+    "single",
+    [
+      1
+    ]
+  ]
+}

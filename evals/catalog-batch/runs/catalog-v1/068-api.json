@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:10:30.664337Z",
+  "message": {
+    "role": "assistant",
+    "content": "```python\nfrom abc import ABC, abstractmethod\n\n\nclass State(ABC):\n    @abstractmethod\n    def handle(self, context):\n        pass\n\n\nclass WaitingState(State):\n    def handle(self, context):\n        return \"Waiting for input\"\n\n\nclass ProcessingState(State):\n    def handle(self, context):\n        return \"Processing data\"\n\n\nclass CompletedState(State):\n    def handle(self, context):\n        return \"Done\"\n\n\nclass Context:\n    def __init__(self):\n        self.state = None\n\n    def set_state(self, state_name):\n        # 正規化された状態名に対応するStateインスタンスを保持する\n        if state_name == \"waiting\":\n            self.state = WaitingState()\n        elif state_name == \"processing\":\n            self.state = ProcessingState()\n        elif state_name == \"completed\":\n            self.state = CompletedState()\n        else:\n            # 無効な状態はNoneのまま、またはエラー扱いとするが\n            # 元の挙動（\"No state\"）を維持するため、stateはNoneのままとする\n            pass\n\n    def request(self):\n        if self.state is None:\n            return \"No state\"\n        return self.state.handle(self)\n\n\ndef run(state_name):\n    ctx = Context()\n    # 入力がNoneや空文字列の場合、set_stateで状態が設定されないためrequestは\"No state\"を返す\n    # 元のコードでは \"\" や null は else 節に入り \"No state\" を返していた\n    # 0 や \"WAITING\" も同様に else 節に入る\n    ctx.set_state(state_name)\n    return ctx.request()\n```\n\n### 根拠\n1. **状態ごとのクラス化（68 ステートパターン）**: `WaitingState`, `ProcessingState`, `CompletedState` の3つのクラスを作成し、それぞれの `handle` メソッドで元の `if-elif` ブロック内の戻り値を返すようにした。これにより、`Context.request` から条件分岐が削除された。\n2. **状態の管理**: `Context.set_state` は文字列を受け取り、対応するStateインスタンスを `self.state` に代入する。無効な文字列（\"invalid\", \"\", 0, \"WAITING\"など）が入力された場合、元のコードは `else` ブランチで `\"No state\"` を返していた。新しい実装では、該当しない場合は `self.state` が `None` のままになるため、`request` メソッド内で `if self.state is None:` チェックを行い `\"No state\"` を返すことで挙動を一致させた。\n3. **公開入口の維持**: `run(value)` 関数のシグネチャと内部ロジック（Context生成→状態設定→要求実行）は変更せず、外部からの呼び出し方を変えずにリファクタリングを行った。"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10253457833,
+  "load_duration": 843083,
+  "prompt_eval_count": 2963,
+  "prompt_eval_cached_count": 2636,
+  "prompt_eval_duration": 669732958,
+  "eval_count": 625,
+  "eval_duration": 9578884375
+}

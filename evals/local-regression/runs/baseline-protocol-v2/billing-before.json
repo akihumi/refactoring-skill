@@ -1,0 +1,30 @@
+{
+  "behavior": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 3000, \"mismatches\": 0, \"signature_equal\": true, \"examples\": []}\n",
+    "stderr": ""
+  },
+  "tests": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_christmas_discount (test_generated.TestCalcInvoice.test_christmas_discount) ... ok\ntest_christmas_not_applicable (test_generated.TestCalcInvoice.test_christmas_not_applicable) ... ok\ntest_coupon_amount (test_generated.TestCalcInvoice.test_coupon_amount) ... ok\ntest_coupon_invalid (test_generated.TestCalcInvoice.test_coupon_invalid) ... ok\ntest_coupon_rate (test_generated.TestCalcInvoice.test_coupon_rate) ... ok\ntest_digital_item (test_generated.TestCalcInvoice.test_digital_item) ... ok\ntest_empty_order (test_generated.TestCalcInvoice.test_empty_order) ... ok\ntest_gift_item (test_generated.TestCalcInvoice.test_gift_item) ... ok\ntest_gift_item_bulk_discount (test_generated.TestCalcInvoice.test_gift_item_bulk_discount) ... ok\ntest_lines_content (test_generated.TestCalcInvoice.test_lines_content) ... ok\ntest_member_gold_discount (test_generated.TestCalcInvoice.test_member_gold_discount) ... ok\ntest_member_silver_discount (test_generated.TestCalcInvoice.test_member_silver_discount) ... ok\ntest_member_staff_discount (test_generated.TestCalcInvoice.test_member_staff_discount) ... ok\ntest_no_shipping_high_value (test_generated.TestCalcInvoice.test_no_shipping_high_value) ... ok\ntest_normal_item_bulk_discount (test_generated.TestCalcInvoice.test_normal_item_bulk_discount) ... ok\ntest_normal_item_single (test_generated.TestCalcInvoice.test_normal_item_single) ... ok\ntest_order_with_empty_items (test_generated.TestCalcInvoice.test_order_with_empty_items) ... ok\ntest_order_without_items (test_generated.TestCalcInvoice.test_order_without_items) ... ok\ntest_shipping_hokkaido (test_generated.TestCalcInvoice.test_shipping_hokkaido) ... ok\ntest_shipping_okinawa (test_generated.TestCalcInvoice.test_shipping_okinawa) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.000s\n\nOK\n"
+  },
+  "comparison": {
+    "cases": 3000,
+    "mismatches": 0,
+    "signature_equal": true,
+    "examples": []
+  },
+  "original_metrics": {
+    "lines": 61,
+    "max_control_depth": 7,
+    "branch_nodes": 20,
+    "functions": 1
+  },
+  "candidate_metrics": {
+    "lines": 61,
+    "max_control_depth": 7,
+    "branch_nodes": 20,
+    "functions": 1
+  }
+}

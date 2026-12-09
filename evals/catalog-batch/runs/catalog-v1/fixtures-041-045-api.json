@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:00:50.542774Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"items\": [\n    {\n      \"id\": 41,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # 変数宣言と使用が離れている例\\n    temp = value * 2\\n    \\n    result = []\\n    for i in range(3):\\n        result.append(i)\\n    \\n    # ここでtempを使うが、宣言から遠い\\n    final = temp + sum(result)\\n    return final\",\n      \"cases\": [0, 1, 2, 3, 4, 5, 10, 100]\n    },\n    {\n      \"id\": 42,\n      \"language\": \"python\",\n      \"source\": \"def run(value):\\n    # 値だけが違う類似した処理をifで分岐している例\\n    if value == 'small':\\n        return 5 * 10\\n    elif value == 'medium':\\n        return 5 * 20\\n    elif value == 'large':\\n        return 5 * 30\\n    else:\\n        return 0\",\n      \"cases\": [\"small\", \"medium\", \"large\", \"tiny\", \"huge\", \"x\", \"y\", \"z\"]\n    },\n    {\n      \"id\": 43,\n      \"language\": \"python\",\n      \"source\": \"class Inner:\\n    def calculate(self, x):\\n        return x * 2\\n\\nclass Outer:\\n    def __init__(self):\\n        self.inner = Inner()\\n    \\n    # 呼び出し側がInnerを直接触っている（隠蔽されていない）\\n    def run(self, value):\\n        return self.inner.calculate(value)\",\n      \"cases\": [1, 2, 3, 4, 5, 6, 7, 8]\n    },\n    {\n      \"id\": 44,\n      \"language\": \"python\",\n      \"source\": \"class Service:\\n    def do_work(self, x):\\n        return x + 1\\n\\nclass Middleman:\\n    def __init__(self):\\n        self.service = Service()\\n    \\n    # 横流しだけのメソッド\\n    def run(self, value):\\n        return self.service.do_work(value)\",\n      \"cases\": [0, 1, 2, 3, 4, 5, 6, 7]\n    },\n    {\n      \"id\": 45,\n      \"language\": \"python\",\n      \"source\": \"class EmptyWrapper:\\n    def __init__(self, val):\\n        self.val = val\\n    \\n    def get(self):\\n        return self.val\\n\\ndef run(value):\\n    # クラスがほとんど空で、インライン化すべき例\\n    wrapper = EmptyWrapper(value)\\n    return wrapper.get() * 2\",\n      \"cases\": [0, 1, 2, 3, 4, 5, 6, 7]\n    },\n    {\n      \"id\": 65,\n      \"language\": \"javascript\",\n      \"source\": \"function run(value) {\\n    // ステートメントのスライド対象\\n    let temp = value * 2;\\n    let arr = [1, 2, 3];\\n    return temp + arr.reduce((a, b) => a + b, 0);\\n}\\nmodule.exports = { run };\",\n      \"cases\": [0, 1, 2, 3, 4, 5, 6, 7]\n    },\n    {\n      \"id\": 66,\n      \"language\": \"javascript\",\n      \"source\": \"function run(value) {\\n    // パラメータ化対象\\n    if (value === 'a') return 10;\\n    if (value === 'b') return 20;\\n    if (value === 'c') return 30;\\n    return 0;\\n}\\nmodule.exports = { run };\",\n      \"cases\": [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\"]\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 15757244375,
+  "load_duration": 1340333,
+  "prompt_eval_count": 994,
+  "prompt_eval_cached_count": 465,
+  "prompt_eval_duration": 1007578584,
+  "eval_count": 947,
+  "eval_duration": 14744951209
+}

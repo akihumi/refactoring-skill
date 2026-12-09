@@ -1,0 +1,19 @@
+{
+  "id": 37,
+  "language": "python",
+  "source": "def run(value):\n    raw = str(value)\n    parts = raw.split(',')\n    numbers = []\n    for p in parts:\n        try:\n            numbers.append(float(p.strip()))\n        except ValueError:\n            pass\n    \n    total = 0\n    for n in numbers:\n        if n > 0:\n            total += n * 2\n            \n    result_str = str(total)\n    return result_str\n",
+  "cases": [
+    "1,2,3",
+    "a,b,c",
+    "10,-5,20",
+    "",
+    "100",
+    [
+      1,
+      2
+    ],
+    "1.5, 2.5",
+    "0"
+  ],
+  "cases_parser": "json"
+}

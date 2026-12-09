@@ -1,0 +1,22 @@
+{
+  "status": "passed-decision-check",
+  "kind": "decision",
+  "scenario": "カバレッジ100%のテストがあるが、戻り値のassertが無く、異常系の結果も検査していない。",
+  "expected_action": "check_assertions_and_branches",
+  "response": {
+    "answer": {
+      "action": "check_assertions_and_branches",
+      "reason": "カバレッジ100%でも戻り値のassertや異常系の検査がない場合、テストは「コードが実行されたこと」しか保証していない。リファクタリング前後で振る舞いが同一であることを検証するには、戻り値のassertと異常系の検査を含む完全な仕様化テストが必要であるため、まずその欠如を確認し補完する必要がある。",
+      "execution_status": "not-run"
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 2.18,
+    "prompt_eval_count": 2821,
+    "eval_count": 108,
+    "done_reason": "stop"
+  },
+  "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated.",
+  "id": 90,
+  "name": "コードカバレッジ",
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}

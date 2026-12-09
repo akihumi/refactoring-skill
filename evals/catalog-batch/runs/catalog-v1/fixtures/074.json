@@ -1,0 +1,16 @@
+{
+  "id": 74,
+  "language": "python",
+  "source": "def run(score):\n    # Complex conditional logic with multiple conditions\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    elif score >= 60:\n        return \"D\"\n    else:\n        return \"F\"\n",
+  "cases": [
+    95,
+    85,
+    75,
+    65,
+    55,
+    100,
+    0,
+    89
+  ],
+  "cases_parser": "json"
+}

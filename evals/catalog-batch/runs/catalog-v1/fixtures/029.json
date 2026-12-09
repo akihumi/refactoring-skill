@@ -1,0 +1,15 @@
+{
+  "id": 29,
+  "language": "python",
+  "source": "def run(value):\n    # 複雑な式をそのまま使っている\n    if (value * 1.1 + 50) > 1000:\n        return 'expensive'\n    else:\n        return 'cheap'",
+  "cases": [
+    8500,
+    9000,
+    10000,
+    0,
+    -100,
+    5000,
+    9090.9,
+    9091
+  ]
+}

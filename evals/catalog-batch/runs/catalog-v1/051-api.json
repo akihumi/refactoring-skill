@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.6:35b",
+  "created_at": "2026-11-29T19:08:39.515532Z",
+  "message": {
+    "role": "assistant",
+    "content": "```python\ndef run(value):\n    # Guard clause example: Check invalid input first\n    if not isinstance(value, dict):\n        return None\n    \n    data = value.get('data')\n    if data is None:\n        return None\n    \n    items = data.get('items', [])\n    if not isinstance(items, list):\n        return None\n    \n    # Main logic after guards\n    total = 0\n    for item in items:\n        if isinstance(item, dict) and 'val' in item:\n            total += item['val']\n    \n    result = {'total': total}\n    return result\n```\n\n### 根拠\n提示されたコードは、既に項目51「ガード節」の手法が適用されている状態です。\n- `if not isinstance(value, dict):`\n- `if data is None:`\n- `if not isinstance(items, list):`\n\nこれらの条件分岐は関数の冒頭で早期に失敗（Noneを返す）しており、本筋の処理（合計値の計算）がネストの奥深くに潜むのを防いでいます。したがって、構造の変更は不要であり、元のコードを維持します。"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4687779916,
+  "load_duration": 858250,
+  "prompt_eval_count": 3055,
+  "prompt_eval_cached_count": 2635,
+  "prompt_eval_duration": 840331458,
+  "eval_count": 251,
+  "eval_duration": 3842616834
+}

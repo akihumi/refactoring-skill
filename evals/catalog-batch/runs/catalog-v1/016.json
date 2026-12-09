@@ -1,0 +1,44 @@
+{
+  "status": "needs-human-review",
+  "kind": "detection",
+  "detected": false,
+  "fixture_problems": [],
+  "fixture_shape": true,
+  "fixture_shape_explanation": "deterministic fixture shape heuristic",
+  "original_check": {
+    "returncode": 0,
+    "stdout": "{\"cases\": 20, \"mismatches\": 0, \"original_returns\": 20, \"distinct_outcomes\": 20, \"examples\": []}\n",
+    "stderr": "",
+    "comparison": {
+      "cases": 20,
+      "mismatches": 0,
+      "original_returns": 20,
+      "distinct_outcomes": 20,
+      "examples": []
+    }
+  },
+  "response": {
+    "answer": {
+      "findings": [
+        {
+          "id": 16,
+          "evidence": "if value == 'A':\n    return 'alpha'\nelif value == 'B':\n    return 'beta'\n...（以下、Zまで同様のelifチェーン）",
+          "technique_id": 60
+        }
+      ]
+    },
+    "response_parser": "json",
+    "elapsed_seconds": 2.41,
+    "prompt_eval_count": 3162,
+    "eval_count": 85,
+    "done_reason": "stop"
+  },
+  "id": 16,
+  "name": "Switch文",
+  "target_number_mentioned": true,
+  "fixture_sha256": "2a33e68b38d3922fd0a145897a1fe83d7710baa394ee8351c53aef43bd8583d5",
+  "status_history": [
+    "failed"
+  ],
+  "grader_sha256": "7a499c9940a76ad8102154dd03fa91c409c3c05784dbbed717902625368abb15"
+}
