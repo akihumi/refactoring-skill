@@ -182,10 +182,6 @@ class SmellTest(unittest.TestCase):
         source = "def a(start, end, zone):\n    return 1\n\ndef b(start, end, zone, extra):\n    return 2\n"
         self.assertIn(14, numbers(source))
 
-    def test_fixture_shape_marks_semantic_smells_for_review(self):
-        self.assertIsNone(smells.fixture_shape(9, "x = 1\n")[0])
-        self.assertTrue(smells.fixture_shape(4, "def f(a):\n" + "".join("    " * level + "    if a:\n" for level in range(4)) + "    " * 5 + "return 1\n")[0])
-
 
 class TechniqueTest(unittest.TestCase):
     NESTED = "def run(v):\n    if v:\n        if v > 2:\n            return 'big'\n    return 'small'\n"

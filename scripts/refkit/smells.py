@@ -447,11 +447,3 @@ def scan(source, path="", limits=Thresholds(), only=None, known_references=None,
     findings = [replace(finding, path=path) for number in sorted(selected) for finding in detectors[number]()]
     return sorted(findings, key=lambda finding: (finding.line, finding.number))
 
-
-def fixture_shape(number, source, limits=Thresholds(class_methods=6)):
-    """Whether a source shows smell `number`; None when only a person can judge it."""
-    if number in MANUAL:
-        return None, "the smell depends on meaning or change history and needs human review"
-    findings = scan(source, limits=limits, only={number}, known_references=references(source), entry_points=("main", "run"))
-    found = any(finding.number == number for finding in findings)
-    return found, "structural smell scanner (refkit.smells)"

@@ -1,7 +1,0 @@
-{
-  "id": 46,
-  "language": "python",
-  "source": "class Dog:\n    def __init__(self):\n        self.sound = 'woof'\n\nclass Cat:\n    def __init__(self):\n        self.sound = 'meow'\n\ndef make_animal(animal_type):\n    if animal_type == 'dog':\n        return Dog()\n    elif animal_type == 'cat':\n        return Cat()\n    else:\n        raise ValueError('Unknown')\n\ndef run(value):\n    a = make_animal(value)\n    return {'sound': a.sound}\n",
-  "cases": "dogcatdogcatdogcatdogcat",
-  "cases_parser": "safe-literal-normalization"
-}

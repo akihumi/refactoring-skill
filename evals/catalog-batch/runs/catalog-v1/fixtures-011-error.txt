@@ -1,1 +1,0 @@
-SyntaxError('unexpected character after line continuation character', ('<unknown>', 53, 33, '        ["2023-01", "2023-12"],\\n        ["A", "B"],\\n        ["X", \\"Y\\"],\\n        [],\\n        [1, 2],\\n        None,\\n        \\"single\\",\\n        [1]\\n      ]\n', 53, 0))

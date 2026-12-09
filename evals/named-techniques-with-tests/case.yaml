@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: named-techniques-with-tests
-expected_outcome: |
-  calcFee だけをガード節と表の参照に直し、既存のテストを通し、テストにない入力でも動きを変えない。formatLabel は直さずに、気づいた点を報告する。
-context:
-  scaffold_script: place-files.sh

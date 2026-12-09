@@ -1,1 +1,0 @@
-SyntaxError('unexpected character after line continuation character', ('<unknown>', 40, 100, '        {"a": 1, "b": 2}, {"a": 3, "b": 4}, {"a": 5, "b": 6}, {"a": 7, "b": 8}, {"a": 9, "b": 10},\\n        {"a": 11, "b": 12}, {"a": 13, "b": 14}, {"a": 15, "b": 16}, {"a": 17, "b": 18}, {"a": 19, "b": 20}\\n      ]\n', 40, 0))

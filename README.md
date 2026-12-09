@@ -41,7 +41,6 @@ ln -s /path/to/refactoring-skill ~/.claude/skills/refactoring
 | `SKILL.md` | スキルの本体。作業の流れ、守ること、改善候補と手法の対応表、報告の形 |
 | `references/` | 100 項目のカタログ（`smells.md`、`functions-classes.md`、`conditionals-loops.md`、`safety.md`） |
 | `scripts/` | 検査スクリプトと、その共通部品 `refkit/`、テスト |
-| `evals/` | スキル自体の評価。評価の題材と、ローカル LLM で生成させて採点するランナー |
 
 エージェントはカタログを全部は読まず、依頼やコードに合うファイルだけを読みます。
 
@@ -81,21 +80,7 @@ python3 scripts/check_report.py report.md
 python3 -m unittest discover -s scripts/tests
 ```
 
-```bash
-python3 evals/catalog-batch/self_check.py
-```
-
 Node.js が無いと JavaScript のテストを、`sandbox-exec` が無いとサンドボックスのテストを飛ばします。
-
-## スキルの評価
-
-`evals/` には、スキルを使ったエージェントの出来を確かめる評価を置いています。
-
-- `refactor-without-tests/`、`named-techniques-with-tests/`、`find-smells-only/`：評価の題材です。依頼文、対象のファイル、採点の基準をまとめています。
-- `local-regression/`：ローカル LLM（Ollama）にリファクタリング案を作らせ、元の実装と動きを比べて採点します。
-- `catalog-batch/`：カタログの 100 項目を 1 つずつ、ローカル LLM に答えさせて採点します。
-
-生成させる評価は、Ollama と対応するモデルが要ります。保存済みの結果を採点し直すだけなら、モデルは要りません。手順は各ディレクトリの README にあります。
 
 ## ライセンス
 

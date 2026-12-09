@@ -8,6 +8,4 @@
 - コンテキスト保護: ターミナルの生ログや長大な調査結果は会話セッションへダンプせず、`.specs/active/` の証跡と要約のみを共有する。
 
 ## 2. 標準検証コマンド
-- テスト: `python3 -m unittest discover -s scripts/tests && python3 evals/catalog-batch/self_check.py`
-- サンドボックスの確認: `python3 evals/local-regression/run.py --verify-only`
-- `evals/*/run*.py` の生成評価はローカル LLM（Ollama）を呼ぶため、マスターの事前承認なしに実行しない。
+- テスト: `python3 -m unittest discover -s scripts/tests`

@@ -1,1 +1,0 @@
-SyntaxError('unexpected character after line continuation character', ('<unknown>', 67, 17, '        [1, 2],\\n        [],\\n        {},\\n        10\\n      ]\n', 67, 0))
