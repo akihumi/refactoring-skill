@@ -46,7 +46,7 @@ def check_refactoring(text):
             if not LOCATION.search(line):
                 warnings.append(f"直した所に「ファイル:行」がない: {line.strip()}")
             if "→" not in line:
-                warnings.append(f"直した所に「臭い → 手法」の矢印がない: {line.strip()}")
+                warnings.append(f"直した所に「改善候補 → 手法」の矢印がない: {line.strip()}")
     verification = {}
     for line in sections.get(SECTIONS[1], []):
         match = re.match(r"^\s*[-*]\s*(実行して成功|未実行|失敗)\s*[:：]\s*(.*)$", line)

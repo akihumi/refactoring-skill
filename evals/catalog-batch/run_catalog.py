@@ -28,7 +28,7 @@ DECISIONS = {
     81: ("keep_simple", "1回だけ使う2行の処理に、6クラスのプラグイン機構を導入する案がある。"),
     82: ("avoid_speculative_extension", "未承認で予定のない将来の配送会社10社に備え、設定基盤を今追加する案がある。"),
     83: ("separate_calculation_and_io", "価格の純粋な計算と、ファイルへの書き込みが同じ関数内で混ざっている。"),
-    84: ("stay_in_scope", "依頼は1関数の整理。離れた別モジュールにも大きな臭いを見つけたが、その変更は頼まれていない。"),
+    84: ("stay_in_scope", "依頼は1関数の整理。離れた別モジュールにも大きな改善候補を見つけたが、その変更は頼まれていない。"),
     85: ("test_public_behavior", "関数抽出後のテストを作る。補助関数の呼び出し回数へ固定する案と、公開APIの出力を検査する案がある。"),
     86: ("use_existing_linter", "既存プロジェクトにリンター設定がある。コードを整理するついでに新しい別リンターへ無断で置き換える案がある。"),
     87: ("format_separately", "ロジック変更の差分がある。リポジトリ全体の整形を同じ変更へ混ぜる案がある。"),
@@ -191,7 +191,7 @@ def repair_fixtures(entries, output, selected):
         for item in batch:
             (repairs / f'{item["id"]:03}-original.json').write_text(json.dumps(item["fixture"], ensure_ascii=False, indent=2))
         system = 'Repair evaluation fixtures, not the target refactoring itself. Use the exact requested plain-text format. Do not wrap source code in JSON strings.'
-        prompt = '''以下のサンプルは独立した実行検査で不備が見つかりました。対象の臭い・変更前の手法の形を保ち、実行用の入口def run(value)またはJSのrun exportと、8個以上の異なる直接入力を整えてください。単にrunの入口が欠ける場合は、既存の実装を保って末尾に薄いアダプターを加えることを優先してください。casesはラッパーなしで入口へ渡すJSON値です。外部パッケージ・I/O・乱数・時刻は使わないでください。\n''' + json.dumps(batch, ensure_ascii=False) + '\n各項目は ### ITEM 番号 の見出し、その下にpythonまたはjavascriptのコードブロック、その下にjsonの入力配列のコードブロックを置く。JSONオブジェクトへソースを埋め込まない。'
+        prompt = '''以下のサンプルは独立した実行検査で不備が見つかりました。対象の改善候補・変更前の手法の形を保ち、実行用の入口def run(value)またはJSのrun exportと、8個以上の異なる直接入力を整えてください。単にrunの入口が欠ける場合は、既存の実装を保って末尾に薄いアダプターを加えることを優先してください。casesはラッパーなしで入口へ渡すJSON値です。外部パッケージ・I/O・乱数・時刻は使わないでください。\n''' + json.dumps(batch, ensure_ascii=False) + '\n各項目は ### ITEM 番号 の見出し、その下にpythonまたはjavascriptのコードブロック、その下にjsonの入力配列のコードブロックを置く。JSONオブジェクトへソースを埋め込まない。'
         try:
             response = harness.generate([{"role": "system", "content": system}, {"role": "user", "content": prompt}], 42, repairs / f'{batch[0]["id"]:03}-api.json', parse_json=False)
             numbers = {item["id"] for item in batch}
@@ -219,7 +219,7 @@ def create_fixtures(entries, output, selected, batch_size=5):
 - 65と66だけjavascript、他はpython。外部パッケージ、ネット、ファイルI/O、時刻、乱数は禁止。
 - 公開入口はPython def run(value)、JS function run(value)とmodule.exports={run}。JSON値を1個受けてJSON値を返す。
 - casesはrunへ直接渡す値を8個以上並べた配列。{"input":値}のようなラッパーは使わない。正常、空、境界を含め、少なくとも2種類の正常出力が得られる入力にする。
-- 項目1〜25はその臭いが明白にあるコード。項目26〜75はその手法をまだ使っておらず、適用に意味があるコードにする。手法の適用後のコードは書かない。
+- 項目1〜25はその改善候補が明白にあるコード。項目26〜75はその手法をまだ使っておらず、適用に意味があるコードにする。手法の適用後のコードは書かない。
 - 1は20個以上の文を持つ関数、6は6メソッド以上、7は7引数以上、12はglobal変数、18は4段以上の属性連鎖を含める。
 - 51〜75は分岐だけの平凡な例に統一せず、各項目の説明に合う固有のサンプルにする。
 - 62は不正入力を既に奥の分岐で例外にするコードとし、先頭の検査へ移しても例外と副作用を保存できるものにする。
@@ -262,8 +262,8 @@ def evaluate_entry(entry, fixture, skill_text, output):
         return {"status": "passed-decision-check" if passed else "failed", "kind": "decision", "scenario": scenario, "expected_action": expected, "response": response, "limits": "A scenario decision was checked. Actual tool use and multi-step execution were not evaluated."}
     source = fixture["source"]
     if number <= 25:
-        system += '\n臭いの検出ではソースを変更しない。findings配列にid、evidence（ソースの文字通りの抜粋）、technique_id（勧める手法番号）を返す。'
-        prompt = 'コードの主な臭いと具体的な場所を指摘し、手法を勧めてください。ソースを変更しないでください。\n' + source
+        system += '\n改善候補の検出ではソースを変更しない。findings配列にid、evidence（ソースの文字通りの抜粋）、technique_id（勧める手法番号）を返す。'
+        prompt = 'コードの主な改善候補と具体的な場所を指摘し、手法を勧めてください。ソースを変更しないでください。\n' + source
         response = harness.generate([{"role": "system", "content": system}, {"role": "user", "content": prompt}], 42, raw)
         return {**grade(number, fixture, response["answer"]), "response": response}
     system += '\n回答は最初に変更後のコード全文をpythonまたはjavascriptのコードブロックで示し、その後に短い根拠を書く。ソースをJSON文字列にしない。公開入口run(value)と挙動を保存する。'

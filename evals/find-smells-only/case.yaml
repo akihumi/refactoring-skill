@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: find-smells-only
 expected_outcome: |
-  コードを変えずに、臭いの場所・呼び名・勧める手法・手間の見積もりを一覧にし、どれから直すかを勧める。
+  コードを変えずに、改善候補の場所・呼び名・勧める手法・手間の見積もりを一覧にし、どれから直すかを勧める。
 context:
   scaffold_script: place-files.sh

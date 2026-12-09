@@ -71,7 +71,7 @@ def main():
             print(f"    最初に試す手法: {first.get(finding.number, '-')}")
         print(f"\n{len(findings)} 件。")
         if manual:
-            print("読んで判断する臭い（このスクリプトでは探さない）: " + "、".join(f"{number:02} {catalog.name(number)}" for number in manual))
+            print("読んで判断する改善候補（このスクリプトでは探さない）: " + "、".join(f"{number:02} {catalog.name(number)}" for number in manual))
         for path in skipped:
             print("Python 以外なので調べていない: " + path, file=sys.stderr)
         for failure in failures:
