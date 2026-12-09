@@ -96,3 +96,7 @@ Node.js が無いと JavaScript のテストを、`sandbox-exec` が無いとサ
 - `catalog-batch/`：カタログの 100 項目を 1 つずつ、ローカル LLM に答えさせて採点します。
 
 生成させる評価は、Ollama と対応するモデルが要ります。保存済みの結果を採点し直すだけなら、モデルは要りません。手順は各ディレクトリの README にあります。
+
+## ライセンス
+
+[MIT License](LICENSE)
